@@ -1,0 +1,67 @@
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* timeline */
+  const jobs = [
+    {t:'سنة الامتياز', p:'مستشفى الفروانية، الكويت', s:2005, e:2006},
+    {t:'مساعد مسجّل، باطنية', p:'مستشفى الفروانية', s:2006, e:2009},
+    {t:'مسجّل، باطنية', p:'مستشفى الفروانية', s:2009, e:2011},
+    {t:'مسجّل أول، باطنية', p:'مستشفى الفروانية', s:2011, e:2015},
+    {t:'زميل جهاز هضمي', p:'مستشفيات أيرلندا', s:2015, e:2017},
+    {t:'استشاري باطنية وجهاز هضمي', p:'مستشفيات الكويت، حتى الآن', s:2017, e:new Date().getFullYear(), now:true}
+  ];
+  const a0 = 2005, end = Math.max(2026, new Date().getFullYear()), span = end - a0;
+  $('tl').innerHTML = jobs.map(j => {
+    const l = (j.s - a0) / span * 100, w = (j.e - j.s) / span * 100;
+    const yrs = j.now ? j.s + ' – الآن' : j.s + ' – ' + j.e;
+    return `<div class="row"><div class="lbl"><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}">${w > 12 ? yrs : ''}</div></div></div>`;
+  }).join('');
+
+  /* contact links */
+  const CF = window.CONTACT_FIELDS || [];
+  const hrefOf = (type, v) => ({
+    tel: 'tel:' + v.replace(/[^\d+]/g, ''),
+    whatsapp: 'https://wa.me/' + v.replace(/\D/g, ''),
+    email: 'mailto:' + v,
+    instagram: 'https://instagram.com/' + v.replace(/^@/, ''),
+    url: /^https:\/\//.test(v) ? v : ''
+  })[type] || '';
+
+  const DEF = {};
+  document.querySelectorAll('[data-k]').forEach(e => DEF[e.dataset.k] = e.textContent.trim());
+  DEF.areas = [...document.querySelectorAll('#areas li')].map(li => li.textContent).join('\n');
+  CF.forEach(f => DEF[f.k] = f.d);
+  DEF.photo = '';
+  DEF.clean = false;
+
+  function render(v) {
+    document.querySelectorAll('[data-k]').forEach(e => { if (v[e.dataset.k] != null) e.textContent = v[e.dataset.k]; });
+    $('areas').innerHTML = String(v.areas || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
+    $('cgrid').innerHTML = CF.filter(f => String(v[f.k] || '').trim()).map(f => {
+      const val = String(v[f.k]).trim();
+      const ph = !f.real && val === f.d;
+      const link = f.type ? hrefOf(f.type, val) : '';
+      const shown = f.type === 'url' ? 'احجز موعداً' : val;
+      const ltr = f.type && f.type !== 'url';
+      const inner = link ? `<a href="${esc(link)}" target="_blank" rel="noopener"${ltr ? ' class="ltr"' : ''}>${esc(shown)}</a>` : `<b>${esc(shown)}</b>`;
+      return `<div class="ci"><small>${esc(f.l)}</small><span${ph ? ' class="chk" data-m="افتراضي"' : ''}>${inner}</span></div>`;
+    }).join('');
+    if (v.photo && /^https:\/\//.test(v.photo)) $('photo').src = v.photo;
+    document.body.classList.toggle('clean', !!v.clean);
+  }
+  window.SITE_DEFAULTS = DEF;
+  window.SITE_RENDER = render;
+  render(DEF);
+
+  /* saved content from Supabase */
+  const cfg = window.SITE_CONFIG || {};
+  if (window.supabase && cfg.supabaseUrl && !cfg.supabaseUrl.includes('YOUR-PROJECT') && !window.SITE_PREVIEW) {
+    const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    sb.from('site_content').select('data').eq('id', 1).maybeSingle().then(({data}) => {
+      const v = data?.data || {}, got = {};
+      Object.keys(DEF).forEach(k => { if (v[k] != null) got[k] = typeof DEF[k] === 'boolean' ? !!v[k] : String(v[k]); });
+      render({...DEF, ...got});
+    });
+  }
+}
