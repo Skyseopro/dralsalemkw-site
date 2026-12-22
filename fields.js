@@ -8,7 +8,7 @@ window.CONTACT_FIELDS = [
   {k:'c_clinic',    l:'العيادة',            d:'مستشفى العرف ومستشفى كابيتال، الكويت', real:true},
   {k:'c_hours',     l:'مواعيد العيادة',     d:'الأحد إلى الخميس'},
   {k:'c_booking',   l:'رابط حجز المواعيد',  d:'', type:'url'},
-  {k:'c_tiktok',    l:'تيك توك',            d:'', type:'tiktok'},
-  {k:'c_x',         l:'منصة X',             d:'', type:'x'},
-  {k:'c_youtube',   l:'يوتيوب',             d:'', type:'youtube'}
+  {k:'c_tiktok',    l:'تيك توك',            d:'@dralsalemkw', real:true, type:'tiktok'},
+  {k:'c_x',         l:'منصة X',             d:'@dralsalem', real:true, type:'x'},
+  {k:'c_youtube',   l:'يوتيوب',             d:'@dralsalem', real:true, type:'youtube'}
 ];
