@@ -2,12 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>لوحة التحكم، د. غانم السالم</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f8f8,#061a20);--card:light-dark(#fff,#0c2930);--ink:light-dark(#10262c,#e8f1f2);--mute:light-dark(#4f6469,#9fb6ba);--line:light-dark(#cfe0e2,#1d4650);--deep:#0b4b58;--acc:light-dark(#e85d3a,#ff7a57)}
+:root{color-scheme:light;--bg:light-dark(#f3f8f8,#061a20);--card:light-dark(#fff,#0c2930);--ink:light-dark(#10262c,#e8f1f2);--mute:light-dark(#4f6469,#9fb6ba);--line:light-dark(#cfe0e2,#1d4650);--deep:#0b4b58;--acc:light-dark(#e85d3a,#ff7a57)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
 header{background:var(--deep);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -125,8 +126,9 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
   });
   $('out').addEventListener('click', () => sb.auth.signOut());
 
+  let shownIn = null;
   async function show(session) {
-    const inn = !!session;
+    const inn = !!session; shownIn = inn;
     $('login').hidden = inn; $('editor').hidden = !inn; $('bar').hidden = !inn; $('out').hidden = !inn;
     if (inn) await loadSaved();
   }
@@ -134,7 +136,8 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
     await loadFields(); build();
     const {data} = await sb.auth.getSession();
     await show(data.session);
-    sb.auth.onAuthStateChange((_ev, s) => show(s));
+    /* never await Supabase calls inside this callback: it holds the auth lock, so every later request (save) would hang */
+    sb.auth.onAuthStateChange((ev, s) => { if (!!s !== shownIn) setTimeout(() => show(s), 0); });
   })();
 }
 </script>

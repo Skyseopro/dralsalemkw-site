@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#061a20);
 --ink:light-dark(#10262c,#e8f1f2);
 --mute:light-dark(#4f6469,#9fb6ba);
@@ -7,7 +7,7 @@
 --line:light-dark(#cfe0e2,#1d4650);
 --acc:light-dark(#e85d3a,#ff7a57);
 --on:#ffffff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
