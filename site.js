@@ -15,7 +15,7 @@
   $('tl').innerHTML = jobs.map(j => {
     const l = (j.s - a0) / span * 100, w = (j.e - j.s) / span * 100;
     const yrs = j.now ? j.s + ' – الآن' : j.s + ' – ' + j.e;
-    return `<div class="row"><div class="lbl"><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}">${w > 12 ? yrs : ''}</div></div></div>`;
+    return `<div class="row"><div class="lbl"><em class="yrs">${yrs}</em><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}">${w > 12 ? yrs : ''}</div></div></div>`;
   }).join('');
 
   /* contact links */
