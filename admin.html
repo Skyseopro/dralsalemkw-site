@@ -73,6 +73,9 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
     });
     groups['التواصل'] = (groups['التواصل'] || []).concat(CF.map(f => ({k: f.k, l: f.l})));
     CF.forEach(f => DEF[f.k] = f.d);
+    DEF.seoTitle = doc.title;
+    DEF.seoDesc = doc.querySelector('meta[name=description]').getAttribute('content');
+    groups['محركات البحث (Google)'] = [{k: 'seoTitle', l: 'عنوان الصفحة في نتائج البحث (يُفضّل أقل من 60 حرفاً)'}, {k: 'seoDesc', l: 'الوصف في نتائج البحث، Meta Description (يُفضّل 120 إلى 160 حرفاً)', long: true}];
     DEF.photo = ''; DEF.clean = false;
   }
 
@@ -81,7 +84,7 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
       `<section><h2>الصورة</h2><div class="ph"><img id="img" alt=""><div><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><div class="hint">صورة عمودية JPG أو PNG.</div><button class="b" id="phReset" type="button" style="margin-top:8px">الصورة الأصلية</button></div></div></section>` +
       Object.entries(groups).map(([g, fs]) => `<section><h2>${esc(g)}</h2>` + fs.map(f =>
         `<label for="f_${f.k}">${esc(f.l)}</label>` + (f.long ? `<textarea id="f_${f.k}" rows="${f.k === 'areas' ? 4 : 3}"></textarea>` : `<input type="text" id="f_${f.k}">`)
-      ).join('') + (g === 'التواصل' ? '<p class="hint">اترك أي حقل فارغاً لإخفائه من الموقع.</p>' : '') + `</section>`).join('') +
+      ).join('') + (g === 'التواصل' ? '<p class="hint">اترك أي حقل فارغاً لإخفائه من الموقع. لحسابات تيك توك وX ويوتيوب اكتب اسم الحساب مثل @name أو الرابط الكامل.</p>' : g.startsWith('محركات') ? '<p class="hint">يظهر في Google وعند مشاركة رابط الموقع.</p>' : '') + `</section>`).join('') +
       `<section><h2>المراجعة</h2><label class="row"><input type="checkbox" id="f_clean"> إخفاء شريط المراجعة وعلامات «للتأكيد» و«افتراضي»</label></section>`;
     Object.values(groups).flat().forEach(f => { const el = $('f_' + f.k); el.addEventListener('input', () => draft[f.k] = el.value); });
     $('f_clean').addEventListener('change', e => draft.clean = e.target.checked);

@@ -25,13 +25,21 @@
     whatsapp: 'https://wa.me/' + v.replace(/\D/g, ''),
     email: 'mailto:' + v,
     instagram: 'https://instagram.com/' + v.replace(/^@/, ''),
-    url: /^https:\/\//.test(v) ? v : ''
+    url: /^https:\/\//.test(v) ? v : '',
+    tiktok: /^https:\/\//.test(v) ? v : 'https://www.tiktok.com/@' + v.replace(/^@/, ''),
+    x: /^https:\/\//.test(v) ? v : 'https://x.com/' + v.replace(/^@/, ''),
+    youtube: /^https:\/\//.test(v) ? v : 'https://www.youtube.com/@' + v.replace(/^@/, '')
   })[type] || '';
+  const SOCIAL = {tiktok: 1, x: 1, youtube: 1};
+  const meta = sel => document.querySelector(sel);
+  const setMeta = (sel, val) => { const m = meta(sel); if (m) m.setAttribute('content', val); };
 
   const DEF = {};
   document.querySelectorAll('[data-k]').forEach(e => DEF[e.dataset.k] = e.textContent.trim());
   DEF.areas = [...document.querySelectorAll('#areas li')].map(li => li.textContent).join('\n');
   CF.forEach(f => DEF[f.k] = f.d);
+  DEF.seoTitle = document.title;
+  DEF.seoDesc = meta('meta[name=description]').getAttribute('content');
   DEF.photo = '';
   DEF.clean = false;
 
@@ -42,12 +50,14 @@
       const val = String(v[f.k]).trim();
       const ph = !f.real && val === f.d;
       const link = f.type ? hrefOf(f.type, val) : '';
-      const shown = f.type === 'url' ? 'احجز موعداً' : val;
+      const shown = f.type === 'url' ? 'احجز موعداً' : (SOCIAL[f.type] && /^https:\/\//.test(val)) ? 'زيارة الحساب' : val;
       const ltr = f.type && f.type !== 'url';
       const inner = link ? `<a href="${esc(link)}" target="_blank" rel="noopener"${ltr ? ' class="ltr"' : ''}>${esc(shown)}</a>` : `<b>${esc(shown)}</b>`;
       return `<div class="ci"><small>${esc(f.l)}</small><span${ph ? ' class="chk" data-m="افتراضي"' : ''}>${inner}</span></div>`;
     }).join('');
-    if (v.photo && /^https:\/\//.test(v.photo)) $('photo').src = v.photo;
+    if (v.photo && /^https:\/\//.test(v.photo)) { $('photo').src = v.photo; setMeta('meta[property="og:image"]', v.photo); setMeta('meta[name="twitter:image"]', v.photo); }
+    if (v.seoTitle) { document.title = v.seoTitle; setMeta('meta[property="og:title"]', v.seoTitle); setMeta('meta[name="twitter:title"]', v.seoTitle); }
+    if (v.seoDesc) { setMeta('meta[name=description]', v.seoDesc); setMeta('meta[property="og:description"]', v.seoDesc); setMeta('meta[name="twitter:description"]', v.seoDesc); }
     document.body.classList.toggle('clean', !!v.clean);
   }
   window.SITE_DEFAULTS = DEF;
