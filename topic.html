@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواضيع طبية | د. غانم السالم</title>
+<meta name="description" content="مواضيع طبية عن أمراض الجهاز الهضمي من الدكتور غانم السالم، استشاري الباطنية والجهاز الهضمي في الكويت.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_KW">
+<meta property="og:site_name" content="د. غانم السالم">
+<meta property="og:title" content="مواضيع طبية | د. غانم السالم">
+<meta property="og:image" content="https://dralsalemkw.com/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tpage">
+<nav aria-label="التنقل">
+  <div class="in">
+    <a class="home" href="/">د. غانم السالم</a>
+    <div class="scroll">
+      <a href="/">الرئيسية</a>
+      <a href="topics.html">مواضيع طبية</a>
+      <a href="/#contact">تواصل</a>
+    </div>
+  </div>
+</nav>
+
+<main class="band art" id="art">
+  <div class="in narrow">
+    <p class="crumbs"><a href="/">الرئيسية</a> / <a href="topics.html">مواضيع طبية</a></p>
+    <p id="state" class="loading">جارٍ التحميل…</p>
+  </div>
+</main>
+
+<section class="band alt" id="more" hidden>
+  <div class="in">
+    <h2>مواضيع أخرى</h2>
+    <div class="tgrid" id="moregrid"></div>
+  </div>
+</section>
+
+<section class="band contact tcta">
+  <div class="in narrow">
+    <h2>هل لديك أعراض مشابهة؟</h2>
+    <p>هذه المعلومات للتثقيف العام ولا تغني عن الكشف الطبي. لحجز موعد أو استفسار تواصل مع عيادة الدكتور.</p>
+    <a class="btn p" href="/#contact">تواصل مع الدكتور</a>
+  </div>
+</section>
+
+<footer><div>© د. غانم السالم، استشاري الباطنية والجهاز الهضمي</div><div class="credit">تصميم وتطوير: <a href="https://skyseoprime.net" target="_blank" rel="noopener">سكاي سيو برايم</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="topics.js"></script>
+<script>
+(async () => {
+  const T = window.TOPICS, $ = id => document.getElementById(id);
+  const slug = new URLSearchParams(location.search).get('t') || '';
+  const meta = (sel, attr, val) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement(sel.startsWith('link') ? 'link' : 'meta'); const [, k, v] = sel.match(/\[(\w+)="?([^"\]]+)"?\]/); m.setAttribute(k, v); document.head.appendChild(m); } m.setAttribute(attr, val); };
+  const notFound = () => { meta('meta[name="robots"]', 'content', 'noindex'); $('state').className = ''; $('state').innerHTML = 'لم نجد هذا الموضوع. <a href="topics.html">تصفّح كل المواضيع</a>'; };
+  if (!T.sb || !/^[a-z0-9-]+$/.test(slug)) return notFound();
+  const {data: t} = await T.sb.from('topics').select('*').eq('slug', slug).maybeSingle();
+  if (!t || !t.published) return notFound();
+
+  const url = T.SITE + '/' + T.url(t.slug), title = t.title + ' | د. غانم السالم';
+  document.title = title;
+  meta('meta[name="description"]', 'content', t.description);
+  meta('link[rel="canonical"]', 'href', url);
+  meta('meta[property="og:url"]', 'content', url);
+  meta('meta[property="og:title"]', 'content', t.title);
+  meta('meta[property="og:description"]', 'content', t.description);
+  if (t.cover) meta('meta[property="og:image"]', 'content', t.cover);
+  if (!t.reviewed) meta('meta[name="robots"]', 'content', 'noindex');
+
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({'@context': 'https://schema.org', '@type': 'MedicalWebPage', headline: t.title, name: t.title, description: t.description, url, inLanguage: 'ar', image: t.cover || T.SITE + '/photo.jpg', datePublished: t.created_at, dateModified: t.updated_at, ...(t.reviewed ? {author: {'@type': 'Physician', name: 'د. غانم السالم', url: T.SITE + '/'}, reviewedBy: {'@type': 'Physician', name: 'د. غانم السالم'}, lastReviewed: String(t.updated_at || t.created_at).slice(0, 10)} : {})});
+  document.head.appendChild(ld);
+
+  const src = T.sources(t.sources);
+  const d = new Date(t.updated_at || t.created_at).toLocaleDateString('ar-KW', {year: 'numeric', month: 'long', day: 'numeric'});
+  $('state').outerHTML =
+    (t.reviewed ? '' : '<p class="pending">مسودة بانتظار مراجعة الدكتور واعتماده.</p>') +
+    `<h1>${T.esc(t.title)}</h1><p class="lede">${T.esc(t.description)}</p>` +
+    `<p class="by">${t.reviewed ? 'راجعه د. غانم السالم، استشاري الباطنية والجهاز الهضمي' : 'إعداد فريق الموقع'} · آخر تحديث ${T.esc(d)}</p>` +
+    (t.cover ? `<img class="cover" src="${T.esc(t.cover)}" alt="${T.esc(t.title)}">` : '') +
+    `<article class="body">${T.clean(t.body)}</article>` +
+    (src.length ? `<aside class="srcs"><h2>المصادر</h2><ol>${src.map(s => `<li>${s.link ? `<a href="${T.esc(s.link)}" target="_blank" rel="noopener">${T.esc(s.name)}</a>` : T.esc(s.name)}</li>`).join('')}</ol></aside>` : '') +
+    '<p class="disc">المعلومات في هذه الصفحة للتثقيف الصحي العام، ولا تُغني عن استشارة الطبيب أو تُستخدم للتشخيص الذاتي.</p>';
+
+  const others = (await T.list(4)).filter(o => o.slug !== t.slug).slice(0, 3);
+  if (others.length) { $('moregrid').innerHTML = others.map(T.card).join(''); $('more').hidden = false; }
+})();
+</script>
+</body>
+</html>

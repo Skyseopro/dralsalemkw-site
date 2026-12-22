@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المواضيع الطبية، لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8f8;--card:#fff;--ink:#10262c;--mute:#4f6469;--line:#cfe0e2;--deep:#0b4b58;--acc:#e85d3a;--ok:#1f7a4d;--mid:#a86b00;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+header{background:var(--deep);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font:700 20px "Noto Kufi Arabic",sans-serif;margin:0;margin-inline-end:auto}
+header a{color:#fff}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 120px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+h2{font:700 18px "Noto Kufi Arabic",sans-serif;margin:0 0 6px}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 4px}
+input[type=text],input[type=email],input[type=password],input[type=url],textarea{width:100%;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus,textarea:focus,button:focus-visible,[contenteditable]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.b{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:inherit;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.b.d{color:var(--bad);border-color:#f0c5c2}
+header .b{border-color:rgba(255,255,255,.5);color:#fff}
+.hint{font-size:13px;color:var(--mute)}
+#login{max-width:420px;margin:60px auto}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h2{margin:0;margin-inline-end:auto}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.sum div{background:var(--bg);border-radius:10px;padding:10px 14px}
+.sum b{display:block;font:700 24px "Noto Kufi Arabic",sans-serif}
+.sum span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:2px 0 2px 4px;white-space:nowrap}
+.c-ok{background:#e1f3e9;color:var(--ok)}.c-mid{background:#fdf0d5;color:var(--mid)}.c-off{background:#eceff0;color:var(--mute)}
+.score{font:700 15px "Noto Kufi Arabic",sans-serif;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:4px solid currentColor}
+.s-ok{color:var(--ok)}.s-mid{color:var(--mid)}.s-bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}table thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:4px 0}}
+.tools{display:flex;gap:4px;flex-wrap:wrap;padding:6px;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;position:sticky;top:0;z-index:2}
+.tools button{min-width:40px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;font:600 14px inherit;font-family:inherit;cursor:pointer;padding:0 8px}
+#body{min-height:420px;background:#fff;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:14px 18px;font-size:17px;line-height:1.9}
+#body h2{font-size:22px;margin:22px 0 8px}#body h3{font-size:18px;margin:18px 0 6px}
+#body img{max-width:100%;border-radius:8px}#body a{color:var(--deep)}
+.row{display:flex;gap:10px;align-items:center;min-height:40px;margin-top:8px}
+.row input[type=checkbox]{width:20px;height:20px}
+.cov{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cov img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--bg)}
+.seo{position:sticky;top:12px}
+.seo ul{list-style:none;margin:10px 0 0;padding:0}
+.seo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.seo li small{display:block;color:var(--mute);font-size:12.5px}
+.seo .i{font-weight:700}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;z-index:5}
+#msg,#lmsg{font-size:14px;color:var(--mute)}
+.confirm{background:#fff4f3;border:1px solid #f0c5c2;border-radius:10px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.preview{font-family:Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;direction:rtl}
+.preview .u{font-size:12px;color:#4d5156;direction:ltr;text-align:right}
+.preview .t{color:#1a0dab;font-size:18px;line-height:1.3;margin:2px 0}
+.preview .d{color:#4d5156;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>المواضيع الطبية</h1><a href="admin.html">محتوى الصفحة الرئيسية</a><a href="topics.html" target="_blank" rel="noopener">عرض المواضيع</a><button class="b" id="out" type="button" hidden>تسجيل الخروج</button></header>
+
+<main>
+  <section id="login" hidden>
+    <h2>تسجيل الدخول</h2>
+    <form id="lform">
+      <label for="email">البريد الإلكتروني</label><input type="email" id="email" autocomplete="username" required>
+      <label for="pass">كلمة المرور</label><input type="password" id="pass" autocomplete="current-password" required>
+      <div class="row"><button class="b p" type="submit">دخول</button><span id="lmsg" role="status"></span></div>
+    </form>
+  </section>
+
+  <div id="listView" hidden>
+    <section>
+      <div class="top"><h2>كل المواضيع</h2><button class="b p" id="new" type="button">+ موضوع جديد</button></div>
+      <div class="sum" id="sum"></div>
+      <table><thead><tr><th>الموضوع</th><th>الحالة</th><th>مؤشر SEO</th><th>إجراءات</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="hint">«منشور» يظهر للزوار. «معتمد من الدكتور» يسمح لـ Google بفهرسته. الموضوع المنشور غير المعتمد يظهر للزوار مع علامة «بانتظار المراجعة» ولا يظهر في Google.</p>
+    </section>
+  </div>
+
+  <div id="editView" hidden>
+    <div class="grid">
+      <div>
+        <section>
+          <div class="top"><h2 id="etitle">تعديل الموضوع</h2><button class="b" id="back" type="button">رجوع للقائمة</button></div>
+          <label for="f_title">عنوان الموضوع</label><input type="text" id="f_title">
+          <label for="f_slug">الرابط (بالإنجليزي، مثل gerd)</label><input type="text" id="f_slug" dir="ltr" placeholder="gerd">
+          <label for="f_keyword">الكلمة المفتاحية (ما يكتبه المريض في Google)</label><input type="text" id="f_keyword" placeholder="ارتجاع المريء">
+          <label for="f_description">الوصف في Google (Meta Description)</label><textarea id="f_description" rows="3"></textarea>
+          <div class="preview" aria-label="معاينة نتيجة Google"><div class="u" id="pv_u"></div><div class="t" id="pv_t"></div><div class="d" id="pv_d"></div></div>
+          <label>صورة الغلاف</label>
+          <div class="cov"><img id="covimg" alt=""><div><input type="file" id="covfile" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="b" id="covdel" type="button">إزالة الصورة</button></div></div></div>
+        </section>
+        <section>
+          <h2>نص الموضوع</h2>
+          <div class="tools" role="toolbar" aria-label="أدوات التنسيق">
+            <button type="button" data-cmd="h2" title="عنوان فرعي">ع2</button>
+            <button type="button" data-cmd="h3" title="عنوان أصغر">ع3</button>
+            <button type="button" data-cmd="p" title="فقرة عادية">¶</button>
+            <button type="button" data-cmd="bold" title="عريض"><b>B</b></button>
+            <button type="button" data-cmd="insertUnorderedList" title="قائمة نقطية">• قائمة</button>
+            <button type="button" data-cmd="insertOrderedList" title="قائمة مرقمة">1. قائمة</button>
+            <button type="button" data-cmd="quote" title="ملاحظة بارزة">❝</button>
+            <button type="button" data-cmd="link" title="إضافة رابط">🔗 رابط</button>
+            <button type="button" data-cmd="unlink" title="إزالة الرابط">إزالة الرابط</button>
+            <button type="button" data-cmd="image" title="إضافة صورة">🖼 صورة</button>
+            <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">⌫ تنسيق</button>
+          </div>
+          <div id="body" contenteditable="true" aria-label="نص الموضوع"></div>
+          <input type="file" id="imgfile" accept="image/jpeg,image/png,image/webp" hidden>
+          <div id="linkbox" class="confirm" hidden><label for="linkurl" style="margin:0">الرابط:</label><input type="url" id="linkurl" dir="ltr" placeholder="https://" style="flex:1;min-width:200px"><button class="b p" id="linkok" type="button">إضافة</button><button class="b" id="linkno" type="button">إلغاء</button></div>
+          <div id="altbox" class="confirm" hidden><label for="alttxt" style="margin:0">وصف الصورة:</label><input type="text" id="alttxt" style="flex:1;min-width:200px" placeholder="مثال: رسم يوضح ارتجاع حمض المعدة إلى المريء"><button class="b p" id="altok" type="button">إدراج الصورة</button></div>
+          <p class="hint">للصق نص من مكان آخر يُحفظ النص فقط بدون تنسيقه. استخدم الأزرار للعناوين والقوائم.</p>
+          <label for="f_sources">المصادر (سطر لكل مصدر: الاسم | الرابط)</label><textarea id="f_sources" rows="4" dir="auto"></textarea>
+        </section>
+        <section>
+          <h2>النشر</h2>
+          <label class="row"><input type="checkbox" id="f_published"> منشور في الموقع</label>
+          <label class="row"><input type="checkbox" id="f_reviewed"> راجعه الدكتور واعتمده (يسمح بالظهور في Google)</label>
+          <div class="row"><button class="b d" id="del" type="button">حذف الموضوع</button></div>
+          <div id="delbox" class="confirm" hidden>سيُحذف الموضوع نهائياً. <button class="b d" id="delyes" type="button">نعم، احذف</button><button class="b" id="delno" type="button">إلغاء</button></div>
+        </section>
+      </div>
+      <section class="seo" aria-live="polite">
+        <div class="top"><h2>مؤشرات محركات البحث</h2><span class="score" id="sc"></span></div>
+        <ul id="seo"></ul>
+        <p class="hint">هذه مؤشرات من محتوى الصفحة نفسها. ترتيب الموضوع الفعلي في Google يظهر بعد ربط الموقع بـ Google Search Console.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="bar" id="bar" hidden><button class="b p" id="save" type="button">حفظ</button><a class="b" id="view" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">عرض الصفحة</a><span id="msg" role="status"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="topics.js"></script>
+<script>
+{
+  const T = window.TOPICS, sb = T.sb, cfg = window.SITE_CONFIG, $ = id => document.getElementById(id), esc = T.esc;
+  const F = ['title', 'slug', 'keyword', 'description', 'sources'];
+  let rows = [], cur = null, dirty = false, savedRange = null;
+
+  const cls = n => n >= 80 ? 'ok' : n >= 55 ? 'mid' : 'bad';
+  const chips = t => (t.published ? '<span class="chip c-ok">منشور</span>' : '<span class="chip c-off">مخفي</span>') +
+    (t.reviewed ? '<span class="chip c-ok">معتمد من الدكتور</span>' : '<span class="chip c-mid">بانتظار المراجعة</span>') +
+    (t.published && t.reviewed ? '<span class="chip c-ok">في Google</span>' : '<span class="chip c-off">خارج Google</span>');
+
+  async function load() {
+    const {data, error} = await sb.from('topics').select('*').order('created_at', {ascending: false});
+    if (error) { $('rows').innerHTML = `<tr><td colspan="4">تعذّر التحميل: ${esc(error.message)}</td></tr>`; return; }
+    rows = data || [];
+    const s = rows.map(T.seo), avg = rows.length ? Math.round(s.reduce((a, x) => a + x.score, 0) / rows.length) : 0;
+    $('sum').innerHTML = [
+      [rows.length, 'كل المواضيع'], [rows.filter(r => r.published).length, 'منشور'],
+      [rows.filter(r => r.published && r.reviewed).length, 'ظاهر في Google'], [rows.filter(r => !r.reviewed).length, 'بانتظار المراجعة'],
+      [avg + '%', 'متوسط مؤشر SEO']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+    $('rows').innerHTML = rows.length ? rows.map((t, i) => `<tr>
+      <td><b>${esc(t.title)}</b><div class="hint" dir="ltr" style="text-align:right">/${esc(T.url(t.slug))}</div><div class="hint">${s[i].words} كلمة</div></td>
+      <td>${chips(t)}</td>
+      <td><span class="score s-${cls(s[i].score)}">${s[i].score}</span></td>
+      <td><div class="acts"><button class="b" data-a="edit" data-i="${i}" type="button">تعديل</button><button class="b" data-a="toggle" data-i="${i}" type="button">${t.published ? 'إخفاء' : 'إظهار'}</button><a class="b" href="${esc(T.url(t.slug))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">عرض</a></div></td>
+    </tr>`).join('') : '<tr><td colspan="4">لا توجد مواضيع بعد.</td></tr>';
+  }
+  $('rows').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const t = rows[+b.dataset.i];
+    if (b.dataset.a === 'edit') return openEdit(t);
+    b.disabled = true;
+    const {error} = await sb.from('topics').update({published: !t.published, updated_at: new Date().toISOString()}).eq('id', t.id);
+    if (error) alertMsg('تعذّر التغيير: ' + error.message);
+    load();
+  });
+  const alertMsg = m => { $('msg').textContent = m; };
+
+  /* ---------- editor ---------- */
+  function current() {
+    const t = {...cur};
+    F.forEach(k => t[k] = $('f_' + k).value.trim());
+    t.body = T.clean($('body').innerHTML);
+    t.published = $('f_published').checked; t.reviewed = $('f_reviewed').checked;
+    return t;
+  }
+  function refresh() {
+    const t = current(), r = T.seo(t);
+    $('sc').textContent = r.score; $('sc').className = 'score s-' + cls(r.score);
+    $('seo').innerHTML = r.rows.map(x => `<li><span class="i" style="color:var(--${x.ok === 1 ? 'ok' : x.ok ? 'mid' : 'bad'})">${x.ok === 1 ? '✓' : x.ok ? '!' : '✗'}</span><span>${esc(x.label)}${x.ok === 1 ? '' : `<small>${esc(x.tip)}</small>`}</span></li>`).join('');
+    $('pv_u').textContent = 'dralsalemkw.com › ' + (t.slug || '…');
+    $('pv_t').textContent = (t.title || 'عنوان الموضوع') + ' | د. غانم السالم';
+    $('pv_d').textContent = t.description || 'الوصف الذي يظهر تحت العنوان في نتائج البحث.';
+    $('view').href = t.slug ? T.url(t.slug) : '#';
+  }
+  function openEdit(t) {
+    cur = t ? {...t} : {id: null, title: '', slug: '', keyword: '', description: '', cover: '', body: '<p></p>', sources: '', published: false, reviewed: false};
+    $('etitle').textContent = t ? 'تعديل الموضوع' : 'موضوع جديد';
+    F.forEach(k => $('f_' + k).value = cur[k] || '');
+    $('body').innerHTML = T.clean(cur.body) || '<p></p>';
+    $('f_published').checked = !!cur.published; $('f_reviewed').checked = !!cur.reviewed;
+    $('covimg').src = cur.cover || ''; $('covimg').hidden = !cur.cover;
+    $('del').hidden = !cur.id; $('delbox').hidden = true;
+    $('listView').hidden = true; $('editView').hidden = false; $('bar').hidden = false; $('msg').textContent = '';
+    dirty = false; refresh(); scrollTo(0, 0);
+  }
+  function closeEdit() { $('editView').hidden = true; $('bar').hidden = true; $('listView').hidden = false; cur = null; load(); }
+  $('new').addEventListener('click', () => openEdit(null));
+  $('back').addEventListener('click', () => { if (dirty && !$('back').dataset.sure) { $('back').dataset.sure = 1; $('back').textContent = 'تغييرات غير محفوظة، اضغط مرة أخرى للخروج'; return; } delete $('back').dataset.sure; $('back').textContent = 'رجوع للقائمة'; closeEdit(); });
+  document.addEventListener('input', e => { if ($('editView').hidden) return; if (e.target.closest('#editView')) { dirty = true; refresh(); } });
+  document.addEventListener('change', e => { if (e.target.matches('#f_published,#f_reviewed')) { dirty = true; refresh(); } });
+
+  async function uploadImg(file) {
+    const path = 'topics/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ((file.name.split('.').pop() || 'jpg').toLowerCase());
+    const {error} = await sb.storage.from(cfg.bucket).upload(path, file, {contentType: file.type, upsert: false});
+    if (error) throw error;
+    return sb.storage.from(cfg.bucket).getPublicUrl(path).data.publicUrl;
+  }
+  $('covfile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $('msg').textContent = 'جارٍ رفع الصورة…';
+    try { cur.cover = await uploadImg(f); $('covimg').src = cur.cover; $('covimg').hidden = false; $('msg').textContent = 'رُفعت الصورة. اضغط «حفظ».'; dirty = true; refresh(); }
+    catch (err) { $('msg').textContent = 'تعذّر رفع الصورة: ' + err.message; }
+    e.target.value = '';
+  });
+  $('covdel').addEventListener('click', () => { cur.cover = ''; $('covimg').hidden = true; dirty = true; refresh(); });
+
+  /* toolbar */
+  const keep = () => { const s = getSelection(); if (s.rangeCount && $('body').contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange(); };
+  const restore = () => { $('body').focus(); if (savedRange) { const s = getSelection(); s.removeAllRanges(); s.addRange(savedRange); } };
+  $('body').addEventListener('keyup', keep); $('body').addEventListener('mouseup', keep);
+  $('body').addEventListener('paste', e => { e.preventDefault(); const txt = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, txt); });
+  document.querySelector('.tools').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+  document.querySelector('.tools').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cmd]'); if (!b) return;
+    const c = b.dataset.cmd; keep();
+    if (c === 'h2' || c === 'h3' || c === 'p') { restore(); document.execCommand('formatBlock', false, c); }
+    else if (c === 'quote') { restore(); document.execCommand('formatBlock', false, 'blockquote'); }
+    else if (c === 'link') { $('linkbox').hidden = false; $('linkurl').value = 'https://'; $('linkurl').focus(); return; }
+    else if (c === 'image') { $('imgfile').click(); return; }
+    else { restore(); document.execCommand(c, false, null); }
+    dirty = true; refresh();
+  });
+  $('linkok').addEventListener('click', () => {
+    const u = $('linkurl').value.trim(); $('linkbox').hidden = true;
+    if (!/^(https:\/\/|mailto:|tel:|\/|#|topic\.html)/.test(u)) { $('msg').textContent = 'الرابط يجب أن يبدأ بـ https://'; return; }
+    restore();
+    if (getSelection().isCollapsed) document.execCommand('insertHTML', false, `<a href="${esc(u)}">${esc(u)}</a>`);
+    else document.execCommand('createLink', false, u);
+    dirty = true; refresh();
+  });
+  $('linkno').addEventListener('click', () => { $('linkbox').hidden = true; });
+  let pendingImg = null;
+  $('imgfile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return; e.target.value = '';
+    $('msg').textContent = 'جارٍ رفع الصورة…';
+    try { pendingImg = await uploadImg(f); $('msg').textContent = ''; $('altbox').hidden = false; $('alttxt').value = ''; $('alttxt').focus(); }
+    catch (err) { $('msg').textContent = 'تعذّر رفع الصورة: ' + err.message; }
+  });
+  $('altok').addEventListener('click', () => {
+    $('altbox').hidden = true; if (!pendingImg) return;
+    restore(); document.execCommand('insertHTML', false, `<img src="${esc(pendingImg)}" alt="${esc($('alttxt').value.trim())}">`);
+    pendingImg = null; dirty = true; refresh();
+  });
+
+  $('save').addEventListener('click', async () => {
+    const t = current();
+    if (!t.title) return alertMsg('اكتب عنوان الموضوع.');
+    t.slug = t.slug.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+    if (!t.slug) return alertMsg('اكتب رابطاً بالإنجليزي، مثل gerd.');
+    $('f_slug').value = t.slug;
+    const rec = {title: t.title, slug: t.slug, keyword: t.keyword, description: t.description, cover: cur.cover || '', body: t.body, sources: t.sources, published: t.published, reviewed: t.reviewed, updated_at: new Date().toISOString()};
+    $('msg').textContent = 'جارٍ الحفظ…'; $('save').disabled = true;
+    const q = cur.id ? sb.from('topics').update(rec).eq('id', cur.id).select().single() : sb.from('topics').insert(rec).select().single();
+    const {data, error} = await q;
+    $('save').disabled = false;
+    if (error) { $('msg').textContent = 'تعذّر الحفظ: ' + (/duplicate|unique/i.test(error.message) ? 'الرابط مستخدم لموضوع آخر.' : error.message); return; }
+    cur = {...data}; dirty = false; $('del').hidden = false; $('etitle').textContent = 'تعديل الموضوع';
+    $('msg').textContent = 'تم الحفظ.' + (data.published ? '' : ' الموضوع مخفي عن الزوار.'); refresh();
+  });
+  $('del').addEventListener('click', () => { $('delbox').hidden = false; });
+  $('delno').addEventListener('click', () => { $('delbox').hidden = true; });
+  $('delyes').addEventListener('click', async () => {
+    const {error} = await sb.from('topics').delete().eq('id', cur.id);
+    if (error) { $('msg').textContent = 'تعذّر الحذف: ' + error.message; return; }
+    closeEdit();
+  });
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* auth: never await Supabase calls inside onAuthStateChange (it holds the auth lock) */
+  $('lform').addEventListener('submit', async e => {
+    e.preventDefault(); $('lmsg').textContent = 'جارٍ الدخول…';
+    const {error} = await sb.auth.signInWithPassword({email: $('email').value.trim(), password: $('pass').value});
+    $('lmsg').textContent = error ? 'البريد أو كلمة المرور غير صحيحة.' : '';
+  });
+  $('out').addEventListener('click', () => sb.auth.signOut());
+  let shownIn = null;
+  async function show(session) {
+    const inn = !!session; shownIn = inn;
+    $('login').hidden = inn; $('out').hidden = !inn;
+    if (inn) { $('listView').hidden = false; await load(); } else { $('listView').hidden = true; $('editView').hidden = true; $('bar').hidden = true; }
+  }
+  (async () => {
+    const {data} = await sb.auth.getSession();
+    await show(data.session);
+    sb.auth.onAuthStateChange((ev, s) => { if (!!s !== shownIn) setTimeout(() => show(s), 0); });
+  })();
+}
+</script>
+</body>
+</html>

@@ -51,6 +51,7 @@ nav .scroll a:hover,nav .scroll a:focus-visible{background:rgba(255,255,255,.12)
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
 .btn.p{background:var(--acc);color:#fff}
 .btn.s{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn{gap:.45em}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
 .facts div{font-size:14px;color:#bfe0e4}
@@ -176,3 +177,51 @@ nav .scroll a{padding:12px 10px;font-size:14px}
 .play svg{width:20px;height:20px}
 .ci{padding:14px 16px}
 }
+
+/* medical topics */
+.thd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.thd .more{color:var(--deep);font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.tcard:hover,.tcard:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-2px)}
+.tcard img,.tcard .tph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,var(--deep),#16758a)}
+.tcard .tph{aspect-ratio:auto;min-height:92px;display:flex;align-items:center;padding:18px 22px;color:#fff;font:700 1.25rem/1.4 'Noto Kufi Arabic',sans-serif;background:linear-gradient(135deg,var(--deep),#16758a);position:relative;overflow:hidden}
+.tcard .tph::after{content:'';position:absolute;inset-inline-start:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;border:14px solid rgba(255,255,255,.08)}
+.tcard .tc{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.tcard b{font-family:"Noto Kufi Arabic",sans-serif;font-size:18px;line-height:1.45}
+.tcard small{color:var(--mute);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcard em{font-style:normal;color:var(--acc);font-weight:600;font-size:14px;margin-top:auto;padding-top:6px}
+.tpage nav .home{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:17px;white-space:nowrap;padding-block:14px;text-decoration:none}
+.tpage nav .scroll a[aria-current]{background:rgba(255,255,255,.14)}
+.thead{background:var(--pale);padding-bottom:28px}
+.thead h1{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:14px}
+.crumbs a{color:var(--deep)}
+.narrow{max-width:760px}
+.loading{color:var(--mute)}
+.art h1{font-size:clamp(28px,4.4vw,42px);line-height:1.3;margin-bottom:14px}
+.art .lede{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:none}
+.art .by{font-size:14px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 24px}
+.art .cover{width:100%;border-radius:14px;margin-bottom:24px;aspect-ratio:16/9;object-fit:cover}
+.pending{background:#fff4d6;color:#5a4300;font-size:14px;border-radius:8px;padding:8px 14px;display:inline-block}
+.body{font-size:18px;line-height:1.95}
+.body p,.body ul,.body ol{max-width:none;margin:0 0 18px}
+.body h2{font-size:clamp(22px,2.6vw,27px);margin:34px 0 12px}
+.body h3{font-size:19px;margin:24px 0 8px}
+.body ul,.body ol{padding-inline-start:24px}
+.body li{margin-bottom:6px}
+.body a{color:var(--deep);font-weight:600}
+.body img{display:block;max-width:100%;height:auto;border-radius:12px;margin:20px auto}
+.body figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:-10px}
+.body blockquote{margin:20px 0;padding:14px 18px;background:var(--pale);border-inline-start:4px solid var(--acc);border-radius:8px}
+.srcs{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.srcs h2{font-size:20px;margin-bottom:10px}
+.srcs h2::after{display:none}
+.srcs ol{padding-inline-start:22px;font-size:15px;color:var(--mute)}
+.srcs a{color:var(--deep);overflow-wrap:anywhere}
+.disc{font-size:14px;color:var(--mute);background:var(--pale);border-radius:10px;padding:12px 16px;margin-top:24px;max-width:none}
+.tcta{text-align:center}.tcta p{margin-inline:auto}.tcta .btn{margin-top:10px}
+.tcta h2::after{inset-inline-start:calc(50% - 22px)}
+@media(max-width:640px){.body{font-size:17px}.tcard b{font-size:17px}.art .by{margin:14px 0 18px}}
+
+@media(max-width:640px){.cta #callBtn{flex:1 1 100%}}

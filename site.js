@@ -58,6 +58,8 @@
     if (v.photo && /^https:\/\//.test(v.photo)) { $('photo').src = v.photo; setMeta('meta[property="og:image"]', v.photo); setMeta('meta[name="twitter:image"]', v.photo); }
     if (v.seoTitle) { document.title = v.seoTitle; setMeta('meta[property="og:title"]', v.seoTitle); setMeta('meta[name="twitter:title"]', v.seoTitle); }
     if (v.seoDesc) { setMeta('meta[name=description]', v.seoDesc); setMeta('meta[property="og:description"]', v.seoDesc); setMeta('meta[name="twitter:description"]', v.seoDesc); }
+    const ph = String(v.c_phone || '').trim(), cb = $('callBtn');
+    if (cb) { cb.hidden = !ph; if (ph) { cb.href = hrefOf('tel', ph); cb.querySelector('.ltr').textContent = ph.replace(/^\+965\s*/, ''); } }
     document.body.classList.toggle('clean', !!v.clean);
   }
   window.SITE_DEFAULTS = DEF;

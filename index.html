@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="الدكتور غانم السالم، استشاري الأمراض الباطنية والجهاز الهضمي والمناظير في الكويت، زمالة أيرلندية وعضوية الكلية الملكية البريطانية MRCP. يعمل في مستشفى العرف ومستشفى كابيتال.">
 <meta name="twitter:image" content="https://dralsalemkw.com/photo.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Physician","name":"د. غانم السالم","alternateName":"Dr. Ghanem Alsalem","url":"https://dralsalemkw.com/","image":"https://dralsalemkw.com/photo.jpg","description":"الدكتور غانم السالم، استشاري الأمراض الباطنية والجهاز الهضمي والمناظير في الكويت، زمالة أيرلندية وعضوية الكلية الملكية البريطانية MRCP. يعمل في مستشفى العرف ومستشفى كابيتال.","medicalSpecialty":["Gastroenterologic","InternalMedicine"],"address":{"@type":"PostalAddress","addressCountry":"KW"},"hospitalAffiliation":[{"@type":"Hospital","name":"مستشفى العرف"},{"@type":"Hospital","name":"مستشفى كابيتال"}],"knowsLanguage":["ar","en"],"sameAs":["https://x.com/dralsalem","https://www.tiktok.com/@dralsalemkw","https://www.youtube.com/@dralsalem"]}
+{"@context":"https://schema.org","@type":"Physician","telephone":"+96598992120","name":"د. غانم السالم","alternateName":"Dr. Ghanem Alsalem","url":"https://dralsalemkw.com/","image":"https://dralsalemkw.com/photo.jpg","description":"الدكتور غانم السالم، استشاري الأمراض الباطنية والجهاز الهضمي والمناظير في الكويت، زمالة أيرلندية وعضوية الكلية الملكية البريطانية MRCP. يعمل في مستشفى العرف ومستشفى كابيتال.","medicalSpecialty":["Gastroenterologic","InternalMedicine"],"address":{"@type":"PostalAddress","addressCountry":"KW"},"hospitalAffiliation":[{"@type":"Hospital","name":"مستشفى العرف"},{"@type":"Hospital","name":"مستشفى كابيتال"}],"knowsLanguage":["ar","en"],"sameAs":["https://x.com/dralsalem","https://www.tiktok.com/@dralsalemkw","https://www.youtube.com/@dralsalem"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
@@ -27,7 +27,6 @@
 </head>
 <body>
 
-<div class="draft">نسخة للمراجعة: العناصر المعلَّمة مستنتجة أو افتراضية وتحتاج تأكيداً.</div>
 
 <nav aria-label="أقسام الموقع">
   <div class="in">
@@ -36,6 +35,7 @@
       <a href="#about">نبذة</a>
       <a href="#qualifications">المؤهلات</a>
       <a href="#experience">الخبرات</a>
+      <a href="#topics">مواضيع طبية</a>
       <a href="#media">إعلام</a>
       <a href="#conferences">المؤتمرات والعضويات</a>
       <a href="#contact">تواصل</a>
@@ -50,8 +50,8 @@
       <h1 data-k="title" data-l="العنوان الرئيسي" data-g="الواجهة">الدكتور غانم السالم</h1>
       <p class="lead" data-k="lead" data-l="التعريف المختصر" data-g="الواجهة">طبيب كويتي تلقّى تعليمه الطبي في أيرلندا، وحاصل على عضوية الكلية الملكية للأطباء في المملكة المتحدة وزمالة الجهاز الهضمي من الكلية الملكية للأطباء في أيرلندا. يعمل حالياً في مستشفى العرف ومستشفى كابيتال في الكويت.</p>
       <div class="cta">
-        <a class="btn p" href="#contact">تواصل مع الدكتور</a>
-        <a class="btn s" href="#experience">الخبرات المهنية</a>
+        <a class="btn p" id="callBtn" href="tel:+96598992120">اتصل للحجز <span class="ltr">9899 2120</span></a>
+        <a class="btn s" href="#contact">تواصل مع الدكتور</a>
       </div>
       <div class="facts">
         <div><strong>+20 عاماً</strong>في الممارسة الطبية منذ 2005</div>
@@ -134,6 +134,13 @@
   </div>
 </section>
 
+<section class="band" id="topics" hidden>
+  <div class="in">
+    <div class="thd"><h2>مواضيع طبية</h2><a class="more" href="topics.html">كل المواضيع</a></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
 <section class="band alt" id="media">
   <div class="in">
     <h2>إطلالات إعلامية</h2>
@@ -191,5 +198,7 @@
 <script src="config.js"></script>
 <script src="fields.js"></script>
 <script src="site.js"></script>
+<script src="topics.js"></script>
+<script>window.TOPICS.list(3).then(l => { if (l.length) { document.getElementById('tgrid').innerHTML = l.map(window.TOPICS.card).join(''); document.getElementById('topics').hidden = false; } });</script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواضيع طبية عن الجهاز الهضمي | د. غانم السالم</title>
+<meta name="description" content="مواضيع طبية مبسّطة عن أمراض الجهاز الهضمي والمناظير: الأعراض والأسباب والتشخيص والعلاج، من الدكتور غانم السالم في الكويت.">
+<link rel="canonical" href="https://dralsalemkw.com/topics.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_KW">
+<meta property="og:url" content="https://dralsalemkw.com/topics.html">
+<meta property="og:title" content="مواضيع طبية عن الجهاز الهضمي | د. غانم السالم">
+<meta property="og:description" content="مواضيع طبية مبسّطة عن أمراض الجهاز الهضمي والمناظير من الدكتور غانم السالم.">
+<meta property="og:image" content="https://dralsalemkw.com/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tpage">
+<nav aria-label="التنقل">
+  <div class="in">
+    <a class="home" href="/">د. غانم السالم</a>
+    <div class="scroll">
+      <a href="/">الرئيسية</a>
+      <a href="topics.html" aria-current="page">مواضيع طبية</a>
+      <a href="/#contact">تواصل</a>
+    </div>
+  </div>
+</nav>
+<header class="band thead">
+  <div class="in">
+    <p class="crumbs"><a href="/">الرئيسية</a> / مواضيع طبية</p>
+    <h1>مواضيع طبية</h1>
+    <p>معلومات مبسّطة عن أمراض الجهاز الهضمي والمناظير، لتعرف أعراضك ومتى تراجع الطبيب.</p>
+  </div>
+</header>
+<main class="band">
+  <div class="in"><div class="tgrid" id="all"><p class="loading">جارٍ التحميل…</p></div></div>
+</main>
+<footer><div>© د. غانم السالم، استشاري الباطنية والجهاز الهضمي</div><div class="credit">تصميم وتطوير: <a href="https://skyseoprime.net" target="_blank" rel="noopener">سكاي سيو برايم</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="topics.js"></script>
+<script>
+(async () => {
+  const list = await window.TOPICS.list();
+  document.getElementById('all').innerHTML = list.length ? list.map(window.TOPICS.card).join('') : '<p>لا توجد مواضيع منشورة بعد.</p>';
+})();
+</script>
+</body>
+</html>
