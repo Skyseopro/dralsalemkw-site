@@ -46,14 +46,15 @@
   <div class="in narrow">
     <h2>هل لديك أعراض مشابهة؟</h2>
     <p>هذه المعلومات للتثقيف العام ولا تغني عن الكشف الطبي. لحجز موعد أو استفسار تواصل مع عيادة الدكتور.</p>
-    <a class="btn p" href="/#contact">تواصل مع الدكتور</a>
+    <div class="cta"><a class="btn p" href="tel:+96598992120">اتصل للحجز <span class="ltr">9899 2120</span></a><a class="btn s" href="/#contact">وسائل التواصل</a></div>
   </div>
 </section>
 
-<footer><div>© د. غانم السالم، استشاري الباطنية والجهاز الهضمي</div><div class="credit">تصميم وتطوير: <a href="https://skyseoprime.net" target="_blank" rel="noopener">سكاي سيو برايم</a></div></footer>
+<footer><div>© د. غانم السالم، استشاري الباطنية والجهاز الهضمي</div><div class="soc" aria-label="حسابات التواصل الاجتماعي"></div><div class="credit">تصميم وتطوير: <a href="https://skyseoprime.net" target="_blank" rel="noopener noreferrer">سكاي سيو برايم</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="fields.js"></script>
 <script src="topics.js"></script>
 <script>
 (async () => {
@@ -80,7 +81,7 @@
   document.head.appendChild(ld);
 
   const src = T.sources(t.sources);
-  const d = new Date(t.updated_at || t.created_at).toLocaleDateString('ar-KW', {year: 'numeric', month: 'long', day: 'numeric'});
+  const d = new Date(t.updated_at || t.created_at).toLocaleDateString('ar-KW-u-nu-latn', {year: 'numeric', month: 'long', day: 'numeric'});
   $('state').outerHTML =
     (t.reviewed ? '' : '<p class="pending">مسودة بانتظار مراجعة الدكتور واعتماده.</p>') +
     `<h1>${T.esc(t.title)}</h1><p class="lede">${T.esc(t.description)}</p>` +

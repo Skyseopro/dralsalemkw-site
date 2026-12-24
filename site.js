@@ -15,7 +15,7 @@
   $('tl').innerHTML = jobs.map(j => {
     const l = (j.s - a0) / span * 100, w = (j.e - j.s) / span * 100;
     const yrs = j.now ? j.s + ' – الآن' : j.s + ' – ' + j.e;
-    return `<div class="row"><div class="lbl"><em class="yrs">${yrs}</em><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}">${w > 12 ? yrs : ''}</div></div></div>`;
+    return `<div class="row"><div class="lbl"><em class="yrs">${yrs}</em><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}"></div></div></div>`;
   }).join('');
 
   /* contact links */
@@ -46,15 +46,16 @@
   function render(v) {
     document.querySelectorAll('[data-k]').forEach(e => { if (v[e.dataset.k] != null) e.textContent = v[e.dataset.k]; });
     $('areas').innerHTML = String(v.areas || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
-    $('cgrid').innerHTML = CF.filter(f => String(v[f.k] || '').trim()).map(f => {
+    $('cgrid').innerHTML = CF.filter(f => !window.SOCIAL_ICONS[f.type] && String(v[f.k] || '').trim()).map(f => {
       const val = String(v[f.k]).trim();
       const ph = !f.real && val === f.d;
       const link = f.type ? hrefOf(f.type, val) : '';
       const shown = f.type === 'url' ? 'احجز موعداً' : (SOCIAL[f.type] && /^https:\/\//.test(val)) ? 'زيارة الحساب' : val;
       const ltr = f.type && f.type !== 'url';
       const inner = link ? `<a href="${esc(link)}" target="_blank" rel="noopener"${ltr ? ' class="ltr"' : ''}>${esc(shown)}</a>` : `<b>${esc(shown)}</b>`;
-      return `<div class="ci"><small>${esc(f.l)}</small><span${ph ? ' class="chk" data-m="افتراضي"' : ''}>${inner}</span></div>`;
+      return `<div class="ci${f.type === 'tel' || f.type === 'whatsapp' ? '' : ' wide'}"><small>${esc(f.l)}</small><span${ph ? ' class="chk" data-m="افتراضي"' : ''}>${inner}</span></div>`;
     }).join('');
+    document.querySelectorAll('.soc').forEach(el => el.innerHTML = window.SOCIAL_HTML(v));
     if (v.photo && /^https:\/\//.test(v.photo)) { $('photo').src = v.photo; setMeta('meta[property="og:image"]', v.photo); setMeta('meta[name="twitter:image"]', v.photo); }
     if (v.seoTitle) { document.title = v.seoTitle; setMeta('meta[property="og:title"]', v.seoTitle); setMeta('meta[name="twitter:title"]', v.seoTitle); }
     if (v.seoDesc) { setMeta('meta[name=description]', v.seoDesc); setMeta('meta[property="og:description"]', v.seoDesc); setMeta('meta[name="twitter:description"]', v.seoDesc); }

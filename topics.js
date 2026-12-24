@@ -102,4 +102,14 @@
     const tot = R.reduce((s, r) => s + r.w, 0), got = R.reduce((s, r) => s + r.w * r.ok, 0);
     return {score: Math.round(got / tot * 100), rows: R, words, indexable: idx};
   };
+
+  /* Footer social icons on the topic pages (the home page draws its own in site.js). */
+  if (!window.SITE_RENDER && window.SOCIAL_HTML) {
+    const draw = v => document.querySelectorAll('.soc').forEach(el => el.innerHTML = window.SOCIAL_HTML(v || {}));
+    const ready = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f();
+    ready(() => {
+      draw({});
+      if (T.sb && !window.SITE_PREVIEW) T.sb.from('site_content').select('data').eq('id', 1).maybeSingle().then(({data}) => draw(data?.data));
+    });
+  }
 })();
