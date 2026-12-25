@@ -6,6 +6,16 @@
   T.SITE = SITE;
   T.sb = (window.supabase && cfg.supabaseUrl) ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
   T.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  T.EN = document.documentElement.lang === 'en';
+  /* An English page shows the _en fields; a topic with no English title has no English version. */
+  T.LF = ['title', 'description', 'keyword', 'body', 'sources'];
+  T.loc = (t, en = T.EN) => {
+    if (!t || !en) return t;
+    const o = {...t};
+    T.LF.forEach(k => o[k] = t[k + '_en'] || (k === 'sources' ? t.sources : ''));
+    return o;
+  };
+  T.hasEn = t => !!String(t?.title_en || '').trim();
   T.url = slug => 'topic.html?t=' + encodeURIComponent(slug);
 
   /* Only a small set of tags and attributes survives, so a topic can never inject scripts or styles. */
@@ -54,15 +64,16 @@
   });
 
   T.card = t => `<a class="tcard" href="${T.esc(T.url(t.slug))}">` +
-    (t.cover ? `<img src="${T.esc(t.cover)}" alt="" loading="lazy">` : `<span class="tph" aria-hidden="true">${T.esc(t.keyword || t.title.split(/[:：]/)[0])}</span>`) +
-    `<span class="tc"><b>${T.esc(t.title)}</b><small>${T.esc(t.description)}</small><em>اقرأ الموضوع</em></span></a>`;
+    (t.cover ? `<img src="${T.esc(t.cover)}" alt="" loading="lazy">` : `<span class="tph" aria-hidden="true">${T.esc((k => T.EN ? k.charAt(0).toUpperCase() + k.slice(1) : k)(t.keyword || t.title.split(/[:：]/)[0]))}</span>`) +
+    `<span class="tc"><b>${T.esc(t.title)}</b><small>${T.esc(t.description)}</small><em>${T.EN ? 'Read more' : 'اقرأ الموضوع'}</em></span></a>`;
 
   T.list = async (limit) => {
     if (!T.sb) return [];
-    let q = T.sb.from('topics').select('slug,title,description,keyword,cover,reviewed,created_at').eq('published', true).order('created_at', {ascending: false});
+    let q = T.sb.from('topics').select('slug,title,description,keyword,title_en,description_en,keyword_en,cover,reviewed,created_at').eq('published', true).order('created_at', {ascending: false});
+    if (T.EN) q = q.neq('title_en', '');
     if (limit) q = q.limit(limit);
     const {data, error} = await q;
-    return error ? [] : (data || []);
+    return error ? [] : (data || []).map(t => T.loc(t));
   };
 
   /* ---------- SEO signals, used by the dashboard ---------- */

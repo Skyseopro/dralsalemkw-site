@@ -25,6 +25,7 @@
       <a href="topics.html">مواضيع طبية</a>
       <a href="/#contact">تواصل</a>
     </div>
+    <a class="lang" id="langLink" href="/en/topic.html" hreflang="en" lang="en">English</a>
   </div>
 </nav>
 
@@ -75,6 +76,8 @@
   meta('meta[property="og:description"]', 'content', t.description);
   if (t.cover) meta('meta[property="og:image"]', 'content', t.cover);
   if (!t.reviewed) meta('meta[name="robots"]', 'content', 'noindex');
+  $('langLink').href = T.hasEn(t) ? '/en/' + T.url(t.slug) : '/en/topics.html';
+  if (T.hasEn(t)) [['ar', url], ['en', T.SITE + '/en/' + T.url(t.slug)]].forEach(([l, h]) => { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; a.href = h; document.head.appendChild(a); });
 
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({'@context': 'https://schema.org', '@type': 'MedicalWebPage', headline: t.title, name: t.title, description: t.description, url, inLanguage: 'ar', image: t.cover || T.SITE + '/photo.jpg', datePublished: t.created_at, dateModified: t.updated_at, ...(t.reviewed ? {author: {'@type': 'Physician', name: 'د. غانم السالم', url: T.SITE + '/'}, reviewedBy: {'@type': 'Physician', name: 'د. غانم السالم'}, lastReviewed: String(t.updated_at || t.created_at).slice(0, 10)} : {})});

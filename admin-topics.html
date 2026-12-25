@@ -37,6 +37,9 @@ table{width:100%;border-collapse:collapse;margin-top:14px}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;color:var(--mute);font-weight:500}
 td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ltabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ltabs .b[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ltabs .hint{flex:1 1 220px;margin:0}
 .chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:2px 0 2px 4px;white-space:nowrap}
 .c-ok{background:#e1f3e9;color:var(--ok)}.c-mid{background:#fdf0d5;color:var(--mid)}.c-off{background:#eceff0;color:var(--mute)}
 .score{font:700 15px "Noto Kufi Arabic",sans-serif;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:4px solid currentColor}
@@ -93,6 +96,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
       <div>
         <section>
           <div class="top"><h2 id="etitle">تعديل الموضوع</h2><button class="b" id="back" type="button">رجوع للقائمة</button></div>
+          <div class="ltabs" role="group" aria-label="لغة المحتوى"><button type="button" class="b" data-lang="ar" aria-pressed="true">العربية</button><button type="button" class="b" data-lang="en" aria-pressed="false">English</button><span class="hint" id="lhint">العنوان والوصف والنص والمصادر لكل لغة على حدة. الرابط والصورة والنشر مشتركة.</span></div>
           <label for="f_title">عنوان الموضوع</label><input type="text" id="f_title">
           <label for="f_slug">الرابط (بالإنجليزي، مثل gerd)</label><input type="text" id="f_slug" dir="ltr" placeholder="gerd">
           <label for="f_keyword">الكلمة المفتاحية (ما يكتبه المريض في Google)</label><input type="text" id="f_keyword" placeholder="ارتجاع المريء">
@@ -147,13 +151,16 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
 <script>
 {
   const T = window.TOPICS, sb = T.sb, cfg = window.SITE_CONFIG, $ = id => document.getElementById(id), esc = T.esc;
-  const F = ['title', 'slug', 'keyword', 'description', 'sources'];
+  const LF = ['title', 'keyword', 'description', 'sources'];
+  let lang = 'ar';
+  const sx = () => lang === 'en' ? '_en' : '';
   let rows = [], cur = null, dirty = false, savedRange = null;
 
   const cls = n => n >= 80 ? 'ok' : n >= 55 ? 'mid' : 'bad';
   const chips = t => (t.published ? '<span class="chip c-ok">منشور</span>' : '<span class="chip c-off">مخفي</span>') +
     (t.reviewed ? '<span class="chip c-ok">معتمد من الدكتور</span>' : '<span class="chip c-mid">بانتظار المراجعة</span>') +
-    (t.published && t.reviewed ? '<span class="chip c-ok">في Google</span>' : '<span class="chip c-off">خارج Google</span>');
+    (t.published && t.reviewed ? '<span class="chip c-ok">في Google</span>' : '<span class="chip c-off">خارج Google</span>') +
+    (T.hasEn(t) ? '<span class="chip c-ok">English</span>' : '<span class="chip c-off">بلا إنجليزي</span>');
 
   async function load() {
     const {data, error} = await sb.from('topics').select('*').order('created_at', {ascending: false});
@@ -183,27 +190,45 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
   const alertMsg = m => { $('msg').textContent = m; };
 
   /* ---------- editor ---------- */
+  /* the form shows one language at a time; cur keeps both */
+  function stash() {
+    LF.forEach(k => cur[k + sx()] = $('f_' + k).value.trim());
+    cur['body' + sx()] = T.clean($('body').innerHTML);
+  }
+  function showLang(l, fresh) {
+    if (!fresh) stash();
+    lang = l;
+    document.querySelectorAll('.ltabs [data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    const d = l === 'en' ? 'ltr' : 'rtl';
+    LF.forEach(k => { $('f_' + k).value = cur[k + sx()] || ''; $('f_' + k).dir = k === 'sources' ? 'auto' : d; });
+    $('body').innerHTML = T.clean(cur['body' + sx()]) || '<p></p>'; $('body').dir = d;
+    $('f_keyword').placeholder = l === 'en' ? 'acid reflux' : 'ارتجاع المريء';
+    if (l === 'en' && !cur.sources_en) $('f_sources').placeholder = 'اتركه فارغاً لاستخدام مصادر النسخة العربية';
+    else $('f_sources').placeholder = '';
+  }
   function current() {
+    stash();
     const t = {...cur};
-    F.forEach(k => t[k] = $('f_' + k).value.trim());
-    t.body = T.clean($('body').innerHTML);
+    t.slug = $('f_slug').value.trim();
     t.published = $('f_published').checked; t.reviewed = $('f_reviewed').checked;
     return t;
   }
   function refresh() {
-    const t = current(), r = T.seo(t);
+    const t = current(), en = lang === 'en', r = T.seo(en ? {...T.loc(t, true), published: t.published && T.hasEn(t)} : t);
     $('sc').textContent = r.score; $('sc').className = 'score s-' + cls(r.score);
     $('seo').innerHTML = r.rows.map(x => `<li><span class="i" style="color:var(--${x.ok === 1 ? 'ok' : x.ok ? 'mid' : 'bad'})">${x.ok === 1 ? '✓' : x.ok ? '!' : '✗'}</span><span>${esc(x.label)}${x.ok === 1 ? '' : `<small>${esc(x.tip)}</small>`}</span></li>`).join('');
     $('pv_u').textContent = 'dralsalemkw.com › ' + (t.slug || '…');
-    $('pv_t').textContent = (t.title || 'عنوان الموضوع') + ' | د. غانم السالم';
-    $('pv_d').textContent = t.description || 'الوصف الذي يظهر تحت العنوان في نتائج البحث.';
-    $('view').href = t.slug ? T.url(t.slug) : '#';
+    const lt = en ? T.loc(t, true) : t;
+    $('pv_u').textContent = 'dralsalemkw.com › ' + (en ? 'en › ' : '') + (t.slug || '…');
+    $('pv_t').textContent = (lt.title || (en ? 'Topic title' : 'عنوان الموضوع')) + (en ? ' | Dr. Ghanem Alsalem' : ' | د. غانم السالم');
+    $('pv_d').textContent = lt.description || (en ? 'The description shown under the title in search results.' : 'الوصف الذي يظهر تحت العنوان في نتائج البحث.');
+    $('view').href = t.slug ? (en ? 'en/' : '') + T.url(t.slug) : '#';
   }
   function openEdit(t) {
-    cur = t ? {...t} : {id: null, title: '', slug: '', keyword: '', description: '', cover: '', body: '<p></p>', sources: '', published: false, reviewed: false};
+    cur = t ? {...t} : {id: null, title: '', slug: '', keyword: '', description: '', cover: '', body: '<p></p>', sources: '', title_en: '', keyword_en: '', description_en: '', body_en: '', sources_en: '', published: false, reviewed: false};
     $('etitle').textContent = t ? 'تعديل الموضوع' : 'موضوع جديد';
-    F.forEach(k => $('f_' + k).value = cur[k] || '');
-    $('body').innerHTML = T.clean(cur.body) || '<p></p>';
+    $('f_slug').value = cur.slug || '';
+    lang = 'ar'; showLang('ar', true);
     $('f_published').checked = !!cur.published; $('f_reviewed').checked = !!cur.reviewed;
     $('covimg').src = cur.cover || ''; $('covimg').hidden = !cur.cover;
     $('del').hidden = !cur.id; $('delbox').hidden = true;
@@ -212,6 +237,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
   }
   function closeEdit() { $('editView').hidden = true; $('bar').hidden = true; $('listView').hidden = false; cur = null; load(); }
   $('new').addEventListener('click', () => openEdit(null));
+  document.querySelector('.ltabs').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== lang) { showLang(b.dataset.lang); refresh(); } });
   $('back').addEventListener('click', () => { if (dirty && !$('back').dataset.sure) { $('back').dataset.sure = 1; $('back').textContent = 'تغييرات غير محفوظة، اضغط مرة أخرى للخروج'; return; } delete $('back').dataset.sure; $('back').textContent = 'رجوع للقائمة'; closeEdit(); });
   document.addEventListener('input', e => { if ($('editView').hidden) return; if (e.target.closest('#editView')) { dirty = true; refresh(); } });
   document.addEventListener('change', e => { if (e.target.matches('#f_published,#f_reviewed')) { dirty = true; refresh(); } });
@@ -271,17 +297,17 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
 
   $('save').addEventListener('click', async () => {
     const t = current();
-    if (!t.title) return alertMsg('اكتب عنوان الموضوع.');
+    if (!t.title) { if (lang !== 'ar') showLang('ar'); return alertMsg('اكتب عنوان الموضوع بالعربية.'); }
     t.slug = t.slug.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
     if (!t.slug) return alertMsg('اكتب رابطاً بالإنجليزي، مثل gerd.');
     $('f_slug').value = t.slug;
-    const rec = {title: t.title, slug: t.slug, keyword: t.keyword, description: t.description, cover: cur.cover || '', body: t.body, sources: t.sources, published: t.published, reviewed: t.reviewed, updated_at: new Date().toISOString()};
+    const rec = {title: t.title, slug: t.slug, keyword: t.keyword, description: t.description, cover: cur.cover || '', body: t.body, sources: t.sources, title_en: t.title_en || '', keyword_en: t.keyword_en || '', description_en: t.description_en || '', body_en: t.title_en ? (t.body_en || '') : '', sources_en: t.sources_en || '', published: t.published, reviewed: t.reviewed, updated_at: new Date().toISOString()};
     $('msg').textContent = 'جارٍ الحفظ…'; $('save').disabled = true;
     const q = cur.id ? sb.from('topics').update(rec).eq('id', cur.id).select().single() : sb.from('topics').insert(rec).select().single();
     const {data, error} = await q;
     $('save').disabled = false;
     if (error) { $('msg').textContent = 'تعذّر الحفظ: ' + (/duplicate|unique/i.test(error.message) ? 'الرابط مستخدم لموضوع آخر.' : error.message); return; }
-    cur = {...data}; dirty = false; $('del').hidden = false; $('etitle').textContent = 'تعديل الموضوع';
+    cur = {...data}; showLang(lang, true); dirty = false; $('del').hidden = false; $('etitle').textContent = 'تعديل الموضوع';
     $('msg').textContent = 'تم الحفظ.' + (data.published ? '' : ' الموضوع مخفي عن الزوار.'); refresh();
   });
   $('del').addEventListener('click', () => { $('delbox').hidden = false; });

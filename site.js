@@ -2,8 +2,17 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  const EN = !!window.SITE_EN, sfx = EN ? '_en' : '';
+
   /* timeline */
-  const jobs = [
+  const jobs = EN ? [
+    {t:'Intern', p:'Farwaniya Hospital, Kuwait', s:2005, e:2006},
+    {t:'Assistant Registrar, Internal Medicine', p:'Farwaniya Hospital', s:2006, e:2009},
+    {t:'Registrar, Internal Medicine', p:'Farwaniya Hospital', s:2009, e:2011},
+    {t:'Senior Registrar, Internal Medicine', p:'Farwaniya Hospital', s:2011, e:2015},
+    {t:'Gastroenterology Fellow', p:'Hospitals in Ireland', s:2015, e:2017},
+    {t:'Consultant, Internal Medicine & Gastroenterology', p:'Hospitals in Kuwait, to date', s:2017, e:new Date().getFullYear(), now:true}
+  ] : [
     {t:'سنة الامتياز', p:'مستشفى الفروانية، الكويت', s:2005, e:2006},
     {t:'مساعد مسجّل، باطنية', p:'مستشفى الفروانية', s:2006, e:2009},
     {t:'مسجّل، باطنية', p:'مستشفى الفروانية', s:2009, e:2011},
@@ -14,7 +23,7 @@
   const a0 = 2005, end = Math.max(2026, new Date().getFullYear()), span = end - a0;
   $('tl').innerHTML = jobs.map(j => {
     const l = (j.s - a0) / span * 100, w = (j.e - j.s) / span * 100;
-    const yrs = j.now ? j.s + ' – الآن' : j.s + ' – ' + j.e;
+    const yrs = j.now ? j.s + (EN ? ' – present' : ' – الآن') : j.s + ' – ' + j.e;
     return `<div class="row"><div class="lbl"><em class="yrs">${yrs}</em><b>${j.t}</b><span>${j.p}</span></div><div class="track"><div class="bar${j.now?' now':''}" style="left:${l}%;width:${w}%" title="${yrs}"></div></div></div>`;
   }).join('');
 
@@ -36,29 +45,31 @@
 
   const DEF = {};
   document.querySelectorAll('[data-k]').forEach(e => DEF[e.dataset.k] = e.textContent.trim());
-  DEF.areas = [...document.querySelectorAll('#areas li')].map(li => li.textContent).join('\n');
+  const AK = $('areas').dataset.list;
+  DEF[AK] = [...document.querySelectorAll('#areas li')].map(li => li.textContent).join('\n');
   CF.forEach(f => DEF[f.k] = f.d);
-  DEF.seoTitle = document.title;
-  DEF.seoDesc = meta('meta[name=description]').getAttribute('content');
+  DEF['seoTitle' + sfx] = document.title;
+  DEF['seoDesc' + sfx] = meta('meta[name=description]').getAttribute('content');
   DEF.photo = '';
   DEF.clean = false;
 
   function render(v) {
     document.querySelectorAll('[data-k]').forEach(e => { if (v[e.dataset.k] != null) e.textContent = v[e.dataset.k]; });
-    $('areas').innerHTML = String(v.areas || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
+    $('areas').innerHTML = String(v[AK] || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
     $('cgrid').innerHTML = CF.filter(f => !window.SOCIAL_ICONS[f.type] && String(v[f.k] || '').trim()).map(f => {
       const val = String(v[f.k]).trim();
       const ph = !f.real && val === f.d;
       const link = f.type ? hrefOf(f.type, val) : '';
-      const shown = f.type === 'url' ? 'احجز موعداً' : (SOCIAL[f.type] && /^https:\/\//.test(val)) ? 'زيارة الحساب' : val;
+      const shown = f.type === 'url' ? (EN ? 'Book an appointment' : 'احجز موعداً') : (SOCIAL[f.type] && /^https:\/\//.test(val)) ? (EN ? 'Visit' : 'زيارة الحساب') : val;
       const ltr = f.type && f.type !== 'url';
       const inner = link ? `<a href="${esc(link)}" target="_blank" rel="noopener"${ltr ? ' class="ltr"' : ''}>${esc(shown)}</a>` : `<b>${esc(shown)}</b>`;
       return `<div class="ci${f.type === 'tel' || f.type === 'whatsapp' ? '' : ' wide'}"><small>${esc(f.l)}</small><span${ph ? ' class="chk" data-m="افتراضي"' : ''}>${inner}</span></div>`;
     }).join('');
     document.querySelectorAll('.soc').forEach(el => el.innerHTML = window.SOCIAL_HTML(v));
     if (v.photo && /^https:\/\//.test(v.photo)) { $('photo').src = v.photo; setMeta('meta[property="og:image"]', v.photo); setMeta('meta[name="twitter:image"]', v.photo); }
-    if (v.seoTitle) { document.title = v.seoTitle; setMeta('meta[property="og:title"]', v.seoTitle); setMeta('meta[name="twitter:title"]', v.seoTitle); }
-    if (v.seoDesc) { setMeta('meta[name=description]', v.seoDesc); setMeta('meta[property="og:description"]', v.seoDesc); setMeta('meta[name="twitter:description"]', v.seoDesc); }
+    const st = v['seoTitle' + sfx], sd = v['seoDesc' + sfx];
+    if (st) { document.title = st; setMeta('meta[property="og:title"]', st); setMeta('meta[name="twitter:title"]', st); }
+    if (sd) { setMeta('meta[name=description]', sd); setMeta('meta[property="og:description"]', sd); setMeta('meta[name="twitter:description"]', sd); }
     const ph = String(v.c_phone || '').trim(), cb = $('callBtn');
     if (cb) { cb.hidden = !ph; if (ph) { cb.href = hrefOf('tel', ph); cb.querySelector('.ltr').textContent = ph.replace(/^\+965\s*/, ''); } }
     document.body.classList.toggle('clean', !!v.clean);

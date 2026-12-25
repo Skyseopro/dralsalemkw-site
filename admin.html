@@ -63,19 +63,29 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
   let DEF = {}, groups = {}, saved = {}, draft = {};
 
   /* fields and defaults come from the public page itself, so the two never drift */
+  const page = async url => new DOMParser().parseFromString(await (await fetch(url, {cache: 'no-store'})).text(), 'text/html');
+  const read = doc => doc.querySelectorAll('[data-k],[data-list]').forEach(e => {
+    const k = e.dataset.k || e.dataset.list;
+    DEF[k] = e.dataset.list ? [...e.querySelectorAll('li')].map(li => li.textContent).join('\n') : e.textContent.trim();
+    (groups[e.dataset.g] ||= []).push({k, l: e.dataset.l, long: e.tagName === 'P' || !!e.dataset.list, en: e.closest('html').lang === 'en'});
+  });
   async function loadFields() {
-    const html = await (await fetch('index.html', {cache: 'no-store'})).text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    doc.querySelectorAll('[data-k],[data-list]').forEach(e => {
-      const k = e.dataset.k || e.dataset.list;
-      DEF[k] = e.dataset.list ? [...e.querySelectorAll('li')].map(li => li.textContent).join('\n') : e.textContent.trim();
-      (groups[e.dataset.g] ||= []).push({k, l: e.dataset.l, long: e.tagName === 'P' || !!e.dataset.list});
-    });
+    const doc = await page('index.html');
+    read(doc);
     groups['التواصل'] = (groups['التواصل'] || []).concat(CF.map(f => ({k: f.k, l: f.l})));
     CF.forEach(f => DEF[f.k] = f.d);
     DEF.seoTitle = doc.title;
     DEF.seoDesc = doc.querySelector('meta[name=description]').getAttribute('content');
     groups['محركات البحث (Google)'] = [{k: 'seoTitle', l: 'عنوان الصفحة في نتائج البحث (يُفضّل أقل من 60 حرفاً)'}, {k: 'seoDesc', l: 'الوصف في نتائج البحث، Meta Description (يُفضّل 120 إلى 160 حرفاً)', long: true}];
+    /* English version: its own texts; phone, email and social accounts are shared with the Arabic page */
+    const en = await page('en/index.html');
+    read(en);
+    const CE = window.CONTACT_FIELDS_EN.filter(f => f.k.endsWith('_en'));
+    groups['الإنجليزية: التواصل'] = (groups['الإنجليزية: التواصل'] || []).concat(CE.map(f => ({k: f.k, l: CF.find(c => c.k + '_en' === f.k).l, en: true})));
+    CE.forEach(f => DEF[f.k] = f.d);
+    DEF.seoTitle_en = en.title;
+    DEF.seoDesc_en = en.querySelector('meta[name=description]').getAttribute('content');
+    groups['الإنجليزية: محركات البحث (Google)'] = [{k: 'seoTitle_en', l: 'عنوان الصفحة في نتائج البحث (يُفضّل أقل من 60 حرفاً)', en: true}, {k: 'seoDesc_en', l: 'الوصف في نتائج البحث (يُفضّل 120 إلى 160 حرفاً)', long: true, en: true}];
     DEF.photo = ''; DEF.clean = false;
   }
 
@@ -83,8 +93,8 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
     $('editor').innerHTML =
       `<section><h2>الصورة</h2><div class="ph"><img id="img" alt=""><div><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><div class="hint">صورة عمودية JPG أو PNG.</div><button class="b" id="phReset" type="button" style="margin-top:8px">الصورة الأصلية</button></div></div></section>` +
       Object.entries(groups).map(([g, fs]) => `<section><h2>${esc(g)}</h2>` + fs.map(f =>
-        `<label for="f_${f.k}">${esc(f.l)}</label>` + (f.long ? `<textarea id="f_${f.k}" rows="${f.k === 'areas' ? 4 : 3}"></textarea>` : `<input type="text" id="f_${f.k}">`)
-      ).join('') + (g === 'التواصل' ? '<p class="hint">اترك أي حقل فارغاً لإخفائه من الموقع. لحسابات تيك توك وX ويوتيوب اكتب اسم الحساب مثل @name أو الرابط الكامل.</p>' : g.startsWith('محركات') ? '<p class="hint">يظهر في Google وعند مشاركة رابط الموقع.</p>' : '') + `</section>`).join('') +
+        `<label for="f_${f.k}">${esc(f.l)}</label>` + (f.long ? `<textarea id="f_${f.k}" rows="${f.k.startsWith('areas') ? 4 : 3}"${f.en ? ' dir="ltr"' : ''}></textarea>` : `<input type="text" id="f_${f.k}"${f.en ? ' dir="ltr"' : ''}>`)
+      ).join('') + (g === 'الإنجليزية: التواصل' ? '<p class="hint">الهاتف والواتساب والبريد والحسابات مشتركة مع النسخة العربية، وتُعدَّل من قسم «التواصل».</p>' : g === 'التواصل' ? '<p class="hint">اترك أي حقل فارغاً لإخفائه من الموقع. لحسابات تيك توك وX ويوتيوب اكتب اسم الحساب مثل @name أو الرابط الكامل.</p>' : g.includes('محركات') ? '<p class="hint">يظهر في Google وعند مشاركة رابط الموقع.</p>' : '') + `</section>`).join('') +
       `<section><h2>المراجعة</h2><label class="row"><input type="checkbox" id="f_clean"> إخفاء شريط المراجعة وعلامات «للتأكيد» و«افتراضي»</label></section>`;
     Object.values(groups).flat().forEach(f => { const el = $('f_' + f.k); el.addEventListener('input', () => draft[f.k] = el.value); });
     $('f_clean').addEventListener('change', e => draft.clean = e.target.checked);

@@ -1,17 +1,22 @@
 /* Contact fields shared by the site and the dashboard.
    d = default shown until edited; real = the default is real data, not a placeholder. */
 window.CONTACT_FIELDS = [
-  {k:'c_phone',     l:'هاتف الحجوزات',      d:'+965 9899 2120', real:true, type:'tel'},
-  {k:'c_whatsapp',  l:'واتساب',             d:'+965 9899 2120', real:true, type:'whatsapp'},
-  {k:'c_email',     l:'البريد الإلكتروني',  d:'info@dralsalemkw.com', real:true, type:'email'},
-  {k:'c_instagram', l:'إنستغرام',           d:'@dralsalemkw', real:true, type:'instagram'},
-  {k:'c_clinic',    l:'العيادة',            d:'مستشفى العرف ومستشفى كابيتال، الكويت', real:true},
-  {k:'c_hours',     l:'مواعيد العيادة',     d:''},
-  {k:'c_booking',   l:'رابط حجز المواعيد',  d:'', type:'url'},
-  {k:'c_tiktok',    l:'تيك توك',            d:'@dralsalemkw', real:true, type:'tiktok'},
-  {k:'c_x',         l:'منصة X',             d:'@dralsalem', real:true, type:'x'},
-  {k:'c_youtube',   l:'يوتيوب',             d:'@dralsalem', real:true, type:'youtube'}
+  {k:'c_phone',     l:'هاتف الحجوزات', le:'Booking phone',      d:'+965 9899 2120', real:true, type:'tel'},
+  {k:'c_whatsapp',  l:'واتساب', le:'WhatsApp',             d:'+965 9899 2120', real:true, type:'whatsapp'},
+  {k:'c_email',     l:'البريد الإلكتروني', le:'Email',  d:'info@dralsalemkw.com', real:true, type:'email'},
+  {k:'c_instagram', l:'إنستغرام', le:'Instagram',           d:'@dralsalemkw', real:true, type:'instagram'},
+  {k:'c_clinic',    l:'العيادة', le:'Clinic', d:'مستشفى العرف ومستشفى كابيتال، الكويت', de:'Al-Orf Hospital and Capital Hospital, Kuwait', real:true},
+  {k:'c_hours',     l:'مواعيد العيادة', le:'Clinic hours', d:'', de:''},
+  {k:'c_booking',   l:'رابط حجز المواعيد', le:'Book online',  d:'', type:'url'},
+  {k:'c_tiktok',    l:'تيك توك', le:'TikTok',            d:'@dralsalemkw', real:true, type:'tiktok'},
+  {k:'c_x',         l:'منصة X', le:'X',             d:'@dralsalem', real:true, type:'x'},
+  {k:'c_youtube',   l:'يوتيوب', le:'YouTube',             d:'@dralsalem', real:true, type:'youtube'}
 ];
+
+/* English pages: same fields with English labels. Free-text fields (de) get their own _en key. */
+window.SITE_EN = document.documentElement.lang === 'en';
+window.CONTACT_FIELDS_EN = window.CONTACT_FIELDS.map(f => 'de' in f ? {...f, k: f.k + '_en', l: f.le, d: f.de} : {...f, l: f.le});
+if (window.SITE_EN) window.CONTACT_FIELDS = window.CONTACT_FIELDS_EN;
 
 /* Social accounts shown as icons (contact section and footer on every page). */
 window.SOCIAL_URL = (type, v) => {
