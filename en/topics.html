@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digestive health topics | Dr. Ghanem Alsalem</title>
+<meta name="description" content="Plain-language guides to digestive conditions and endoscopy: symptoms, causes, diagnosis and treatment, and when to see a doctor.">
+<link rel="canonical" href="https://dralsalemkw.com/en/topics.html">
+<link rel="alternate" hreflang="ar" href="https://dralsalemkw.com/topics.html">
+<link rel="alternate" hreflang="en" href="https://dralsalemkw.com/en/topics.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dralsalemkw.com/en/topics.html">
+<meta property="og:title" content="Digestive health topics | Dr. Ghanem Alsalem">
+<meta property="og:description" content="Plain-language guides to digestive conditions and endoscopy.">
+<meta property="og:image" content="https://dralsalemkw.com/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="tpage">
+<nav aria-label="Navigation">
+  <div class="in">
+    <a class="home" href="/en/">Dr. Ghanem Alsalem</a>
+    <div class="scroll">
+      <a href="/en/">Home</a>
+      <a href="topics.html" aria-current="page">Health topics</a>
+      <a href="/en/#contact">Contact</a>
+    </div>
+    <a class="lang" id="langLink" href="/topics.html" hreflang="ar" lang="ar">العربية</a>
+  </div>
+</nav>
+<header class="band thead">
+  <div class="in">
+    <p class="crumbs"><a href="/en/">Home</a> / Health topics</p>
+    <h1>Health topics</h1>
+    <p>Plain-language information about digestive conditions and endoscopy, to help you understand your symptoms and know when to see a doctor.</p>
+  </div>
+</header>
+<main class="band">
+  <div class="in"><div class="tgrid" id="all"><p class="loading">Loading…</p></div></div>
+</main>
+<footer><div>© Dr. Ghanem Alsalem, Internal Medicine &amp; Gastroenterology Consultant</div><div class="soc" aria-label="Social media"></div><div class="credit">Design &amp; development: <a href="https://skyseoprime.net" target="_blank" rel="noopener noreferrer">Sky SEO Prime</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<script src="../fields.js"></script>
+<script src="../topics.js"></script>
+<script>
+(async () => {
+  const list = await window.TOPICS.list();
+  document.getElementById('all').innerHTML = list.length ? list.map(window.TOPICS.card).join('') : '<p>No topics in English yet. <a href="/topics.html" lang="ar">المواضيع بالعربية</a></p>';
+})();
+</script>
+</body>
+</html>

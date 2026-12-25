@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health topics | Dr. Ghanem Alsalem</title>
+<meta name="description" content="Digestive health topics on the website of Dr. Ghanem Alsalem, internal medicine and gastroenterology consultant in Kuwait.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Dr. Ghanem Alsalem">
+<meta property="og:title" content="Health topics | Dr. Ghanem Alsalem">
+<meta property="og:image" content="https://dralsalemkw.com/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="tpage">
+<nav aria-label="Navigation">
+  <div class="in">
+    <a class="home" href="/en/">Dr. Ghanem Alsalem</a>
+    <div class="scroll">
+      <a href="/en/">Home</a>
+      <a href="topics.html">Health topics</a>
+      <a href="/en/#contact">Contact</a>
+    </div>
+    <a class="lang" id="langLink" href="/topics.html" hreflang="ar" lang="ar">العربية</a>
+  </div>
+</nav>
+
+<main class="band art" id="art">
+  <div class="in narrow">
+    <p class="crumbs"><a href="/en/">Home</a> / <a href="topics.html">Health topics</a></p>
+    <p id="state" class="loading">Loading…</p>
+  </div>
+</main>
+
+<section class="band alt" id="more" hidden>
+  <div class="in">
+    <h2>More topics</h2>
+    <div class="tgrid" id="moregrid"></div>
+  </div>
+</section>
+
+<section class="band contact tcta">
+  <div class="in narrow">
+    <h2>Do you have similar symptoms?</h2>
+    <p>This information is for general education and is not a substitute for a medical consultation. To book an appointment or ask a question, contact the doctor's clinic.</p>
+    <div class="cta"><a class="btn p" href="tel:+96598992120">Call to book <span class="ltr">9899 2120</span></a><a class="btn s" href="/en/#contact">Contact details</a></div>
+  </div>
+</section>
+
+<footer><div>© Dr. Ghanem Alsalem, Internal Medicine &amp; Gastroenterology Consultant</div><div class="soc" aria-label="Social media"></div><div class="credit">Design &amp; development: <a href="https://skyseoprime.net" target="_blank" rel="noopener noreferrer">Sky SEO Prime</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<script src="../fields.js"></script>
+<script src="../topics.js"></script>
+<script>
+(async () => {
+  const T = window.TOPICS, $ = id => document.getElementById(id);
+  const slug = new URLSearchParams(location.search).get('t') || '';
+  const meta = (sel, attr, val) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement(sel.startsWith('link') ? 'link' : 'meta'); const [, k, v] = sel.match(/\[(\w+)="?([^"\]]+)"?\]/); m.setAttribute(k, v); document.head.appendChild(m); } m.setAttribute(attr, val); };
+  const notFound = (raw) => { meta('meta[name="robots"]', 'content', 'noindex'); $('state').className = ''; $('state').innerHTML = raw && raw.published ? 'This topic is not available in English yet. <a href="/' + T.esc(T.url(raw.slug)) + '" lang="ar">اقرأه بالعربية</a> or <a href="topics.html">browse all topics</a>.' : 'We could not find this topic. <a href="topics.html">Browse all topics</a>'; };
+  if (!T.sb || !/^[a-z0-9-]+$/.test(slug)) return notFound();
+  const {data: raw} = await T.sb.from('topics').select('*').eq('slug', slug).maybeSingle();
+  if (raw && raw.published) $('langLink').href = '/' + T.url(raw.slug);
+  if (!raw || !raw.published || !T.hasEn(raw)) return notFound(raw);
+  const t = T.loc(raw);
+
+  const url = T.SITE + '/en/' + T.url(t.slug), title = t.title + ' | Dr. Ghanem Alsalem';
+  document.title = title;
+  meta('meta[name="description"]', 'content', t.description);
+  meta('link[rel="canonical"]', 'href', url);
+  meta('meta[property="og:url"]', 'content', url);
+  meta('meta[property="og:title"]', 'content', t.title);
+  meta('meta[property="og:description"]', 'content', t.description);
+  if (t.cover) meta('meta[property="og:image"]', 'content', t.cover);
+  if (!t.reviewed) meta('meta[name="robots"]', 'content', 'noindex');
+  [['ar', T.SITE + '/' + T.url(t.slug)], ['en', url]].forEach(([l, h]) => { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; a.href = h; document.head.appendChild(a); });
+
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({'@context': 'https://schema.org', '@type': 'MedicalWebPage', headline: t.title, name: t.title, description: t.description, url, inLanguage: 'en', image: t.cover || T.SITE + '/photo.jpg', datePublished: t.created_at, dateModified: t.updated_at, ...(t.reviewed ? {author: {'@type': 'Physician', name: 'Dr. Ghanem Alsalem', url: T.SITE + '/en/'}, reviewedBy: {'@type': 'Physician', name: 'Dr. Ghanem Alsalem'}, lastReviewed: String(t.updated_at || t.created_at).slice(0, 10)} : {})});
+  document.head.appendChild(ld);
+
+  const src = T.sources(t.sources);
+  const d = new Date(t.updated_at || t.created_at).toLocaleDateString('en-GB', {year: 'numeric', month: 'long', day: 'numeric'});
+  $('state').outerHTML =
+    (t.reviewed ? '' : '<p class="pending">Draft awaiting review and approval by the doctor.</p>') +
+    `<h1>${T.esc(t.title)}</h1><p class="lede">${T.esc(t.description)}</p>` +
+    `<p class="by">${t.reviewed ? 'Reviewed by Dr. Ghanem Alsalem, internal medicine and gastroenterology consultant' : 'Prepared by the website team'} · Last updated ${T.esc(d)}</p>` +
+    (t.cover ? `<img class="cover" src="${T.esc(t.cover)}" alt="${T.esc(t.title)}">` : '') +
+    `<article class="body">${T.clean(t.body)}</article>` +
+    (src.length ? `<aside class="srcs"><h2>Sources</h2><ol>${src.map(s => `<li>${s.link ? `<a href="${T.esc(s.link)}" target="_blank" rel="noopener">${T.esc(s.name)}</a>` : T.esc(s.name)}</li>`).join('')}</ol></aside>` : '') +
+    '<p class="disc">The information on this page is for general health education. It does not replace advice from a doctor and should not be used for self-diagnosis.</p>';
+
+  const others = (await T.list(4)).filter(o => o.slug !== t.slug).slice(0, 3);
+  if (others.length) { $('moregrid').innerHTML = others.map(T.card).join(''); $('more').hidden = false; }
+})();
+</script>
+</body>
+</html>
