@@ -26,7 +26,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -76,7 +76,7 @@
       <h2>نبذة</h2>
       <p data-k="about1" data-l="الفقرة الأولى" data-g="النبذة">الدكتور غانم السالم استشاري في الأمراض الباطنية وأمراض الجهاز الهضمي، بدأ مسيرته الطبية عام 2005 بعد تخرّجه من كلية الطب في الجامعة الوطنية الأيرلندية في غالواي.</p>
       <p data-k="about2" data-l="الفقرة الثانية" data-g="النبذة">تدرّج في الطب الباطني بمستشفى الفروانية في الكويت من سنة الامتياز حتى درجة مسجّل أول، ثم انتقل إلى أيرلندا حيث عمل زميلاً في أمراض الجهاز الهضمي بين 2015 و2017 ونال الزمالة الدولية في التخصص من الكلية الملكية للأطباء في أيرلندا.</p>
-      <p data-k="about3" data-l="الفقرة الثالثة" data-g="النبذة">منذ عودته إلى الكويت عام 2017 يمارس الطب الباطني وطب الجهاز الهضمي ومناظير الجهاز الهضمي في عدد من المستشفيات الحكومية والخاصة، ويشارك في التوعية الصحية عبر التلفزيون، ويتابع المستجدات في المؤتمرات الأوروبية والأمريكية المتخصصة.</p>
+      <p data-k="about3" data-l="الفقرة الثالثة" data-g="النبذة">منذ عودته إلى الكويت عام 2017 يمارس الطب الباطني وطب الجهاز الهضمي ومناظير الجهاز الهضمي في عدد من المستشفيات الحكومية والخاصة، ويشارك في التوعية الصحية للمجتمع، ويتابع المستجدات في المؤتمرات الأوروبية والأمريكية المتخصصة.</p>
     </div>
     <aside>
       <h3>مجالات الممارسة</h3>
@@ -125,13 +125,15 @@
     <h3 style="margin-top:40px">يعمل حالياً في</h3>
     <div class="hosp">
       <div class="cur"><b>مستشفى العرف</b><small>الجهراء</small></div>
-      <div class="cur"><b>مستشفى كابيتال</b><small>الكويت</small></div>
+      <div class="cur"><b>مستشفى كابيتال</b><small>الجهراء</small></div>
     </div>
-    <h3 style="margin-top:28px">عمل سابقاً منذ 2017 في</h3>
-    <div class="hosp">
+    <h3 style="margin-top:28px">عمل سابقاً في</h3>
+    <div class="hosp prev">
       <div><b>مستشفى الفروانية</b><small>وزارة الصحة</small></div>
       <div><b>مستشفى السلام الدولي</b><small>القطاع الخاص</small></div>
       <div><b>مستشفى وارة</b><small>القطاع الخاص</small></div>
+      <div><b>مستوصف مونتريال كلينيك</b><small>الفروانية</small></div>
+      <div><b>مركز العيادات التخصصية</b><small>حولي</small></div>
     </div>
   </div>
 </section>
@@ -200,7 +202,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="fields.js?v=4"></script>
+<script src="fields.js?v=5"></script>
 <script src="site.js?v=4"></script>
 <script src="topics.js"></script>
 <script>window.TOPICS.list(3).then(l => { if (l.length) { document.getElementById('tgrid').innerHTML = l.map(window.TOPICS.card).join(''); document.getElementById('topics').hidden = false; } });</script>

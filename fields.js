@@ -5,7 +5,7 @@ window.CONTACT_FIELDS = [
   {k:'c_whatsapp',  l:'واتساب', le:'WhatsApp',             d:'+965 9899 2120', real:true, type:'whatsapp'},
   {k:'c_email',     l:'البريد الإلكتروني', le:'Email',  d:'info@dralsalemkw.com', real:true, type:'email'},
   {k:'c_instagram', l:'إنستغرام', le:'Instagram',           d:'@dralsalemkw', real:true, type:'instagram'},
-  {k:'c_clinic',    l:'العيادة', le:'Clinic', d:'مستشفى العرف ومستشفى كابيتال، الكويت', de:'Al-Orf Hospital and Capital Hospital, Kuwait', real:true},
+  {k:'c_clinic',    l:'العيادة', le:'Clinic', d:'مستشفى العرف ومستشفى كابيتال، الجهراء', de:'Al-Orf Hospital and Capital Hospital, Jahra', real:true},
   {k:'c_hours',     l:'مواعيد العيادة', le:'Clinic hours', d:'', de:''},
   {k:'c_booking',   l:'رابط حجز المواعيد', le:'Book online',  d:'', type:'url'},
   {k:'c_tiktok',    l:'تيك توك', le:'TikTok',            d:'@dralsalemkw', real:true, type:'tiktok'},
