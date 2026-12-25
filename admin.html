@@ -93,7 +93,7 @@ header .b{border-color:rgba(255,255,255,.5);color:#fff}
     $('editor').innerHTML =
       `<section><h2>الصورة</h2><div class="ph"><img id="img" alt=""><div><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><div class="hint">صورة عمودية JPG أو PNG.</div><button class="b" id="phReset" type="button" style="margin-top:8px">الصورة الأصلية</button></div></div></section>` +
       Object.entries(groups).map(([g, fs]) => `<section><h2>${esc(g)}</h2>` + fs.map(f =>
-        `<label for="f_${f.k}">${esc(f.l)}</label>` + (f.long ? `<textarea id="f_${f.k}" rows="${f.k.startsWith('areas') ? 4 : 3}"${f.en ? ' dir="ltr"' : ''}></textarea>` : `<input type="text" id="f_${f.k}"${f.en ? ' dir="ltr"' : ''}>`)
+        `<label for="f_${f.k}">${esc(f.l)}</label>` + (f.long ? `<textarea id="f_${f.k}" rows="${f.k.startsWith('services') ? 8 : f.k.startsWith('areas') ? 4 : 3}"${f.en ? ' dir="ltr"' : ''}></textarea>` : `<input type="text" id="f_${f.k}"${f.en ? ' dir="ltr"' : ''}>`)
       ).join('') + (g === 'الإنجليزية: التواصل' ? '<p class="hint">الهاتف والواتساب والبريد والحسابات مشتركة مع النسخة العربية، وتُعدَّل من قسم «التواصل».</p>' : g === 'التواصل' ? '<p class="hint">اترك أي حقل فارغاً لإخفائه من الموقع. لحسابات تيك توك وX ويوتيوب اكتب اسم الحساب مثل @name أو الرابط الكامل.</p>' : g.includes('محركات') ? '<p class="hint">يظهر في Google وعند مشاركة رابط الموقع.</p>' : '') + `</section>`).join('') +
       `<section><h2>المراجعة</h2><label class="row"><input type="checkbox" id="f_clean"> إخفاء شريط المراجعة وعلامات «للتأكيد» و«افتراضي»</label></section>`;
     Object.values(groups).flat().forEach(f => { const el = $('f_' + f.k); el.addEventListener('input', () => draft[f.k] = el.value); });

@@ -10,7 +10,7 @@ window.CONTACT_FIELDS = [
   {k:'c_booking',   l:'رابط حجز المواعيد', le:'Book online',  d:'', type:'url'},
   {k:'c_tiktok',    l:'تيك توك', le:'TikTok',            d:'@dralsalemkw', real:true, type:'tiktok'},
   {k:'c_x',         l:'منصة X', le:'X',             d:'@dralsalem', real:true, type:'x'},
-  {k:'c_youtube',   l:'يوتيوب', le:'YouTube',             d:'@dralsalem', real:true, type:'youtube'}
+  {k:'c_youtube',   l:'يوتيوب', le:'YouTube',             d:'@dralsalemkw', real:true, type:'youtube'}
 ];
 
 /* English pages: same fields with English labels. Free-text fields (de) get their own _en key. */

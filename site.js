@@ -45,8 +45,8 @@
 
   const DEF = {};
   document.querySelectorAll('[data-k]').forEach(e => DEF[e.dataset.k] = e.textContent.trim());
-  const AK = $('areas').dataset.list;
-  DEF[AK] = [...document.querySelectorAll('#areas li')].map(li => li.textContent).join('\n');
+  const LISTS = [...document.querySelectorAll('[data-list]')];
+  LISTS.forEach(el => DEF[el.dataset.list] = [...el.querySelectorAll('li')].map(li => li.textContent).join('\n'));
   CF.forEach(f => DEF[f.k] = f.d);
   DEF['seoTitle' + sfx] = document.title;
   DEF['seoDesc' + sfx] = meta('meta[name=description]').getAttribute('content');
@@ -55,7 +55,7 @@
 
   function render(v) {
     document.querySelectorAll('[data-k]').forEach(e => { if (v[e.dataset.k] != null) e.textContent = v[e.dataset.k]; });
-    $('areas').innerHTML = String(v[AK] || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
+    LISTS.forEach(el => el.innerHTML = String(v[el.dataset.list] || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join(''));
     $('cgrid').innerHTML = CF.filter(f => !window.SOCIAL_ICONS[f.type] && String(v[f.k] || '').trim()).map(f => {
       const val = String(v[f.k]).trim();
       const ph = !f.real && val === f.d;
